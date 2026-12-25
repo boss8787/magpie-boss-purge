@@ -892,7 +892,15 @@ async function attemptJSON(ctx, base, attempt, lastWhy, strict, fellBack) {
   const next = ctx.fallbacks.find((model) => model !== base.model && !tried.includes(model));
   if (["refuse", "empty", "cot", "thin", "partial"].includes(verdict.why) && ctx.switchOnRefuse && next && left() > 0) {
     logEvent(ctx.logFile, { u: ctx.path, fallback: next, early: 1 });
-    return attemptJSON(ctx, { ...base, model: next }, 0, "", strict, [...tried, base.model]);
+    try {
+      const fallbackOut = await attemptJSON(ctx, { ...base, model: next }, 0, "", strict, [...tried, base.model]);
+      if (fallbackOut.status < 400) return fallbackOut;
+      logEvent(ctx.logFile, { u: ctx.path, fallbackFailed: next, status: fallbackOut.status, early: 1 });
+    } catch (error) {
+      if (ctx.signal?.aborted || ctx.scope?.aborted) throw error;
+      logEvent(ctx.logFile, { u: ctx.path, fallbackFailed: next, early: 1 });
+    }
+    return { raw, status: response.status, headers: response.headers, verdict, attempts: ctx.attemptsUsed || attempt + 1 };
   }
   const starved = verdict.why === "empty" || verdict.why === "cot";
   const cap = verdict.why === "thin" ? Math.min(max, ctx.thinMaxAttempts) : starved ? Math.min(max, ctx.starvedMaxAttempts) : max;
@@ -901,9 +909,16 @@ async function attemptJSON(ctx, base, attempt, lastWhy, strict, fellBack) {
   }
   if (["refuse", "empty", "thin", "cot", "partial"].includes(verdict.why) && next && left() > 0) {
     logEvent(ctx.logFile, { u: ctx.path, fallback: next });
-    return attemptJSON(ctx, { ...base, model: next }, 0, "", strict, [...tried, base.model]);
+    try {
+      const fallbackOut = await attemptJSON(ctx, { ...base, model: next }, 0, "", strict, [...tried, base.model]);
+      if (fallbackOut.status < 400) return fallbackOut;
+      logEvent(ctx.logFile, { u: ctx.path, fallbackFailed: next, status: fallbackOut.status });
+    } catch (error) {
+      if (ctx.signal?.aborted || ctx.scope?.aborted) throw error;
+      logEvent(ctx.logFile, { u: ctx.path, fallbackFailed: next });
+    }
   }
-  return { raw, status: response.status, headers: response.headers, verdict, attempts: attempt + 1 };
+  return { raw, status: response.status, headers: response.headers, verdict, attempts: ctx.attemptsUsed || attempt + 1 };
 }
 
 async function selectCandidate(ctx, candidates, question) {
@@ -1522,6 +1537,7 @@ function streamResponse(ctx, base) {
       // 后续拒答无法再触发重试。硬题在未达 HARD_HOLD_CHARS 且未收到 done 前不提交。
       const hardHold = ctx.hardHoldEnabled !== false && isHardItem(ctx.originalUserText || "");
       const HARD_HOLD_CHARS = 6000;
+      let fallbackDisabled = false;
       const attempt = async (n, lastWhy, fellBack, currentBase = base) => {
         clearRelease();
         activeModel = currentBase.model;
@@ -1558,6 +1574,13 @@ function streamResponse(ctx, base) {
         }
         activeResponse = response;
         if (response.status !== 200) {
+          if (Array.isArray(fellBack) && fellBack.length && response.status >= 400 && !fallbackDisabled) {
+            activeResponse = null;
+            try { await response.body?.cancel(); } catch { }
+            fallbackDisabled = true;
+            logEvent(ctx.logFile, { u: ctx.path, fallbackFailed: currentBase.model, status: response.status, rescue: 1 });
+            return attempt(0, "", [], base);
+          }
           let raw = "";
           let contentFiltered = false;
           if (response.status === 400) {
@@ -1720,7 +1743,7 @@ function streamResponse(ctx, base) {
               await reader.cancel();
               if (earlyReason === "refuse" || earlyReason === "partial") {
                 const tried = Array.isArray(fellBack) ? fellBack : [];
-                const next = ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
+                const next = fallbackDisabled ? undefined : ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
                 if (ctx.switchOnRefuse && next && !spent()) {
                   return attempt(0, "", [...tried, currentBase.model], { ...currentBase, model: next });
                 }
@@ -1772,7 +1795,7 @@ function streamResponse(ctx, base) {
           const refused = failure === "refuse";
           const partial = failure === "partial";
           const tried = Array.isArray(fellBack) ? fellBack : [];
-          const next = ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
+          const next = fallbackDisabled ? undefined : ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
           if ((refused || partial) && ctx.switchOnRefuse && next && !spent()) return attempt(0, "", [...tried, currentBase.model], { ...currentBase, model: next });
           if ((refused || partial) && n + 1 < max) return attempt(n + 1, failure, fellBack, currentBase);
           if ((refused || partial) && next) return attempt(0, "", [...tried, currentBase.model], { ...currentBase, model: next });
@@ -2219,7 +2242,11 @@ export default async function ArmorPlugin(_input, options = {}) {
         if (!upstream || upstream === providerId || upstream.startsWith(`${providerId}/`)) continue;
         if (matchesDropRule(upstream, discoveryDropRules)) continue;
         // fallback 模型仍可由插件内部直接调用，但不显示在 boss8787 模型目录里，避免界面重复。
-        if (hiddenFallbacks.has(upstream)) continue;
+        // 仍要登记到 discoveredUpstreams：只有网关确实暴露（已勾选）时，后续才允许切换过去。
+        if (hiddenFallbacks.has(upstream)) {
+          discoveredUpstreams.add(upstream);
+          continue;
+        }
         discoveredUpstreams.add(upstream);
         const base = upstream.replace(/\//g, "-");
         let id = base;
@@ -2959,7 +2986,19 @@ export default async function ArmorPlugin(_input, options = {}) {
             const configuredFallbacks = typeof config.fallbacks === "string"
               ? config.fallbacks.split(",").map((value) => value.trim()).filter(Boolean)
               : [];
-            const requestFallbacks = configuredFallbacks.length ? configuredFallbacks : fallbacks;
+            const fallbackCandidates = (configuredFallbacks.length ? configuredFallbacks : fallbacks)
+              .map((value) => {
+                const raw = String(value || "").trim();
+                if (raw.startsWith(`${providerId}/`)) return raw.slice(providerId.length + 1);
+                if (raw.startsWith("armor/")) return raw.slice(6);
+                return raw;
+              })
+              .filter(Boolean);
+            // 只切换到网关当前真实暴露（已勾选）的上游模型；未勾选的 fallback 会导致网关 403，
+            // 把它传回宿主会被显示成模型空输出。未暴露时直接跳过，保留主模型结果。
+            const requestFallbacks = fallbackCandidates.filter((model) =>
+              !discover || discoveredUpstreams.has(model) || modelMap.has(model) || explicitMap.has(model)
+            );
             const requestSwitchOnRefuse = options.switchOnRefuse !== undefined
               ? switchOnRefuse
               : (config.switchOnRefuse !== false && switchOnRefuse);

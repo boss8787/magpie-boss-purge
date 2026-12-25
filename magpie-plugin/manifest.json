@@ -1,7 +1,7 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T04:23:16.324Z",
+  "generatedAt": "2026-12-25T04:59:43.279Z",
   "files": [
     {
       "path": "package.json",
@@ -18,8 +18,8 @@
     {
       "path": "opencode.mjs",
       "exists": true,
-      "size": 156727,
-      "sha256": "f4b49f0ff9534dabf09c522474be2f6ded787bd978175cd57ff6cfbad4fdbe07"
+      "size": 159064,
+      "sha256": "be8ac61731b41394e486fedfc62db8d71d26ac8622e5d9997700b384cb56232f"
     },
     {
       "path": "opencode2.mjs",
