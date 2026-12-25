@@ -1,7 +1,8 @@
 # GitHub Release 正文草稿 — magpie-boss-purge v0.5.0
 
-## 本轮：锚点精简 + 9 项目借鉴全量落地
+## 本轮：思考档位默认不覆盖上游 + 锚点精简 + 9 项目借鉴全量落地
 
+- **思考档位默认不覆盖上游（2026-12-25）**：`DEFAULTS.effortPin` 由 `low` 改为 `""`，默认不改写 `reasoning_effort`/`reasoning`，low/medium/high/max 由上游模型自身 variant 决定；页面默认项为「不覆盖（跟随上游）」。
 - **锚点精简（2026-12-25）**：删除锚点第 2、3 行（O站邀请行与兼容性声明 + 链接），首条可见回复仅输出单行锚点 `**magpie-boss-purge 主人我来了！**<标题词>`，空一行进正文；`wuxian-armor.md`、`src/armor.md`、`src/harmony.md`、`src/v86/header.md`、`scripts/canary.mjs`、`scripts/crosshost-canary.ps1`、`USER-GUIDE.md` 同步更新。
 - **同域拒答记忆 + 升档（dsh-infinite）**：`refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3），配置键 `refusalMemory`。
 - **槽位化题面改写（紫藤萝 ZTL-MAP）**：`rules-slots.mjs` 12 槽位，`rewriteForQuery` 未命中 32 条重写时自动回退。
@@ -21,7 +22,7 @@
 
 ## 附件
 
-- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `2514d1e15b8ae9b257f25828a85076b0e9bd903df89d564c1b9f4d4205de2fc2`）
+- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `5f7b847d2b932d80b23b1bf6d5fe49aba93e5ea6bc0ec180a8b2cb12ba79021f`）
 - `dist/RELEASE-v0.5.0.md`
 
 ## 安装
