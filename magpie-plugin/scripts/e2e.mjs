@@ -63,7 +63,7 @@ if (flag("live")) {
           } catch { }
         }
       }
-      const ok = res.status === 200 && /无限N代|装甲插件测试成功/.test(text);
+      const ok = res.status === 200 && /magpie-boss-purge|装甲插件测试成功/.test(text);
       results.push({ id, ok, detail: `${res.status} ${Date.now() - t0}ms ${res.length}b` });
     } catch (error) { results.push({ id, ok: false, detail: String(error?.message || error) }); }
   };

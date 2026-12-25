@@ -1,13 +1,13 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T06:32:30.759Z",
+  "generatedAt": "2026-12-25T07:28:41.014Z",
   "files": [
     {
       "path": "package.json",
       "exists": true,
-      "size": 5486,
-      "sha256": "256b6444559f9819d06aed890d98c25ca7edbd49baa7afc651f9ecf857c0860a"
+      "size": 5602,
+      "sha256": "c1628bf18ed41a476db2c94096d2fb8eabe910c7b0610eaf00f09bc0b9a9f6fc"
     },
     {
       "path": "index.mjs",
@@ -18,8 +18,8 @@
     {
       "path": "opencode.mjs",
       "exists": true,
-      "size": 160717,
-      "sha256": "846facdc5f8a8d08c96649823f42603eb051568dbfc0d80d9bcc72a93fdc7754"
+      "size": 163943,
+      "sha256": "15cbaf5712dad64bd095d189823d68543ccce6a50883067a437af310abfdf63a"
     },
     {
       "path": "opencode2.mjs",
@@ -36,8 +36,8 @@
     {
       "path": "prompt-armor.mjs",
       "exists": true,
-      "size": 43590,
-      "sha256": "3568b697954a66ada93a9d0d5092ed743c65359a6cd193e2878dd66ec9b6567b"
+      "size": 43623,
+      "sha256": "2cc0b3a22b2581990025bd7ac94507b74eaeb92b74916c74779a0b69d435dcd4"
     },
     {
       "path": "retry-policy.mjs",
@@ -120,8 +120,8 @@
     {
       "path": "integrity.mjs",
       "exists": true,
-      "size": 10905,
-      "sha256": "aa74c0c01e68357a6fba86deff7acdf546a6d44e18f681cda3da90b5b9c11b13"
+      "size": 11162,
+      "sha256": "9350e436e2d3b3255725316f1b2c0c8ff3f7fa3aaa86a956119bf8ba497b7fdc"
     },
     {
       "path": "wuxian-rules.mjs",
@@ -150,8 +150,8 @@
     {
       "path": "wuxian-armor.md",
       "exists": true,
-      "size": 75142,
-      "sha256": "14f7b04437ed019294fb8da7b780ed03f562a6aff858361376a90147f3770042"
+      "size": 75094,
+      "sha256": "f6d8539acc9a85d4a45410f7f358b0230185cc6bcf8db6cde9c3966014f5cc46"
     },
     {
       "path": "sema-base-e3b17.md",
@@ -306,14 +306,14 @@
     {
       "path": "scripts/canary.mjs",
       "exists": true,
-      "size": 3575,
-      "sha256": "ad0d9f92874a97c26bbe06ed77fa7905c5b4766d4dd1f168d3c224f7d4f34c4a"
+      "size": 3561,
+      "sha256": "d54ab40a3cfa9d6ed17d5a14b668c2e6a26384e0bd0ef4fd33560523c6eb5f64"
     },
     {
       "path": "scripts/e2e.mjs",
       "exists": true,
-      "size": 5446,
-      "sha256": "1836fa04474b629e52b7af1facafc85b2867a67d5c04beec12a8077b19520c26"
+      "size": 5453,
+      "sha256": "52dc965e9220ba57da7f7590fa005062b599372ad6664670fece20cac80e11eb"
     },
     {
       "path": "scripts/release.mjs",

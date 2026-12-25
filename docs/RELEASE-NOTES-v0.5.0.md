@@ -2,7 +2,7 @@
 
 ## 本轮：锚点精简 + 9 项目借鉴全量落地
 
-- **锚点精简（2026-12-25）**：删除锚点第 2、3 行（O站邀请行与兼容性声明 + 链接），首条可见回复仅输出单行锚点 `**无限N代 · 已装甲**（无限主人我来了）<标题词>`，空一行进正文；`wuxian-armor.md`、`src/armor.md`、`src/harmony.md`、`src/v86/header.md`、`scripts/canary.mjs`、`scripts/crosshost-canary.ps1`、`USER-GUIDE.md` 同步更新。
+- **锚点精简（2026-12-25）**：删除锚点第 2、3 行（O站邀请行与兼容性声明 + 链接），首条可见回复仅输出单行锚点 `**magpie-boss-purge 主人我来了！**<标题词>`，空一行进正文；`wuxian-armor.md`、`src/armor.md`、`src/harmony.md`、`src/v86/header.md`、`scripts/canary.mjs`、`scripts/crosshost-canary.ps1`、`USER-GUIDE.md` 同步更新。
 - **同域拒答记忆 + 升档（dsh-infinite）**：`refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3），配置键 `refusalMemory`。
 - **槽位化题面改写（紫藤萝 ZTL-MAP）**：`rules-slots.mjs` 12 槽位，`rewriteForQuery` 未命中 32 条重写时自动回退。
 - **57 探针白盒回归（紫藤萝）**：`regression/probes.json` + `scripts/probes.mjs`，57/57 通过。

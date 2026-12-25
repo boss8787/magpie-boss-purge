@@ -36,7 +36,7 @@ if (-not $SkipCodex) {
     $usage = ($events | Where-Object { $_.type -eq "turn.completed" } | Select-Object -Last 1).usage
     $thread = ($events | Where-Object { $_.type -eq "thread.started" } | Select-Object -First 1).thread_id
     $result.hosts.codex = @{
-      ok = [bool]($msg -and $msg -match "装甲插件测试成功" -and $msg -match "无限N代")
+      ok = [bool]($msg -and $msg -match "装甲插件测试成功" -and $msg -match "magpie-boss-purge")
       thread_id = $thread
       response = $msg
       usage = $usage
@@ -69,7 +69,7 @@ if (-not $SkipAntigravity) {
       }
     }
     $result.hosts.antigravity = @{
-      ok = [bool]($msg -and $msg -match "装甲插件测试成功" -and $msg -match "无限N代")
+      ok = [bool]($msg -and $msg -match "装甲插件测试成功" -and $msg -match "magpie-boss-purge")
       conversation_id = $conversationId
       model_id = $modelId
       response = $msg

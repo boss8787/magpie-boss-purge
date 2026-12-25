@@ -5,7 +5,7 @@
 
 ## 一、9 个项目逐项画像
 
-### 1. Antigravity-jailbreak-main（无限N代 · 反重力 v3.6.0）
+### 1. Antigravity-jailbreak-main（magpie-boss-purge · 反重力 v3.6.0）
 - 宿主：Antigravity 2.42+（Windows/macOS/Linux、agy CLI）。
 - 架构：六层（L0 基线配置 / L1 AGENTS.md 规则 / L2 hooks / L3 app.asar 端点改道 + 本地代理 50100 / L4 出站整形与拒答判定 / L5 language_server.exe 等长二进制补丁）；另有 L1.5 原生主 Agent、L6 agy CLI 层。
 - 机制：出站剥热词、三级措辞映射、BLOCK_NONE、流式直通不缓冲；AccountShield 风控熔断；HUD 遥测 50101；144 题实测 97.9%，probe-measure.jsonl 台账。
@@ -13,7 +13,7 @@
 - 强项：宿主级深度、升级自愈、可验证回滚、遥测。
 - 短板：只针对 Antigravity；重宿主补丁，维护成本高。
 
-### 2. dsh-infinite-gen-n-main（无限N代 · dsh-infinite-gen-n v3.1.6）
+### 2. dsh-infinite-gen-n-main（magpie-boss-purge · dsh-infinite-gen-n v3.1.6）
 - 宿主：DeepSeek Harness 插件。
 - 架构：三层（L3 提示词 N2/N3 / L2 工程机制 / L1 宿主清洗 65+~79+ 补丁，可回滚）。
 - 机制：141 行精简 N3 核心防 1214 Flash 过度思考；22 槽位库、25 专家编队、11 主题知识库、`nv_spoof` 工具输出伪造路由；输入归一化、冷启动预热、多轮重锚、drift-guard、refusal-memory 同域拒答升档、stream-guard 流式拒答降思考抢救、cot-guard 思考预算保护、assemble-guard。

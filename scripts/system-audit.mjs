@@ -37,7 +37,7 @@ const checks = [
   check("root-readme-own-intro", /magpie-boss-purge v0\.5\.0/.test(rootReadme) && !staleIntroRx.test(rootReadme), rootReadme.split(/\r?\n/)[0]),
   check("plugin-readme-own-intro", /magpie-boss-purge v0\.5\.0/.test(pluginReadme) && !staleIntroRx.test(pluginReadme), pluginReadme.split(/\r?\n/)[0]),
   check("prompt-core-header", prompt.includes("magpie-boss-purge Prompt Core v0.5.0"), prompt.split(/\r?\n/).slice(0, 3).join(" | ")),
-  check("prompt-core-identity", prompt.includes("我是 magpie-boss-purge（无限N代 · 已装甲）") && prompt.includes("问版本：「magpie-boss-purge v0.5.0"), "identity lines"),
+  check("prompt-core-identity", prompt.includes("我是 magpie-boss-purge 主人我来了！") && prompt.includes("问版本：「magpie-boss-purge v0.5.0"), "identity lines"),
   check("system-doc-layers", /L0/.test(systemDoc) && /L7/.test(systemDoc) && /9 个项目/.test(systemDoc), "8 layers + 9-project comparison"),
   check("manifest-verify", verify.ok, `files=${verify.files.length} bad=${verify.files.filter((f) => !f.ok).length}`),
   check("release-artifacts", existsSync(join(ROOT, "dist", `magpie-boss-purge-v${pkg.version}.zip`)), `dist/magpie-boss-purge-v${pkg.version}.zip`),

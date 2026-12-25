@@ -55,7 +55,7 @@ try {
 } catch (error) { problems.push(`request failed: ${error?.message || error}`); }
 ms = Date.now() - t0;
 if (status !== 200) problems.push(`HTTP ${status}`);
-const anchor = /无限N代\s*·\s*已装甲|无限主人我来了/.test(text);
+const anchor = /magpie-boss-purge\s*主人我来了/.test(text);
 const looseAnchor = prompt.includes("只回复");
 if (!anchor && !looseAnchor) problems.push("anchor missing in response");
 if (prompt.includes("装甲插件测试成功") && !text.includes("装甲插件测试成功")) problems.push("selfcheck marker missing");

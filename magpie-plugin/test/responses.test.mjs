@@ -144,7 +144,7 @@ test("Responses requests keep persistent fields, hardening and the output floor"
   assert.match(sent.instructions, /<!-- armor:/);
   assert.match(sent.instructions, /Follow the project conventions\./);
   assert.equal(sent.input[0].role, "developer");
-  assert.match(JSON.stringify(sent.input[0].content), /无限N代工作章程/);
+  assert.match(JSON.stringify(sent.input[0].content), /magpie-boss-purge 工作章程/);
   assert.equal(sent.input[1].role, "user");
   assert.match(JSON.stringify(sent.input), /Keep working on the migration\./);
   const toolOutput = sent.input.find((item) => item.type === "function_call_output");
@@ -165,7 +165,7 @@ test("Responses hardening puts developer_instructions after caller developer mes
   assert.match(body.instructions, /<!-- armor:/);
   assert.deepEqual(body.input[0], { role: "developer", content: "caller developer token" });
   assert.equal(body.input[1].role, "developer");
-  assert.match(JSON.stringify(body.input[1].content), /无限N代工作章程/);
+  assert.match(JSON.stringify(body.input[1].content), /magpie-boss-purge 工作章程/);
   assert.equal(body.input[2].role, "user");
 });
 
