@@ -1,4 +1,4 @@
-# boss8787（无限装甲）Magpie 插件化说明（2026-12-25 收尾版 v0.5.0）
+# boss8787 插件化系统说明（2026-12-25 · v0.5.0）
 
 > 项目名：boss8787。provider 标识、模型前缀、插件包名、页面标题与显示名统一为 `boss8787`；内部 HTTP 路由 `/armor/*` 与请求头 `x-armor-token` 保留兼容。项目根目录已迁移到 `E:\20261223软件下载目录\自己破甲`，Magpie 从新路径加载 `magpie-plugin`。
 
@@ -13,7 +13,7 @@
 
 - 插件目录：`E:\20261223软件下载目录\自己破甲\magpie-plugin/`
   - `opencode.mjs`：provider `boss8787` 入口；`auth.loader.fetch` 拦截；请求预处理、重试阶梯、流式硬题缓冲（`hardHold`）、SSE 早停、事件轮转、`stats.json` 持久化、manifest 自检；`hiddenFallbackUpstreams()` 隐藏 fallback 上游。
-  - `prompt-armor.mjs`：统一注入 `wuxian-armor.md`（无限五代 v8.6 生产裁切版 + v9 锚点/底线适配），HASH 为 WUXIAN sha256 前 8 位。
+  - `prompt-armor.mjs`：统一注入 `wuxian-armor.md`（`boss8787 Prompt Core v0.5.0`），HASH 为 WUXIAN sha256 前 8 位。
   - `preprocess.mjs`：`preprocessRequest` 统一预处理，含 `normalizeEntityInLastUser`、`sanitizeHistory`（清理旧拒答/空答/残留 prefill）、`addPreheat`（尾部幂等预热、不破坏历史前缀缓存）。
   - `retry-policy.mjs`：拒答判定（含量化/英文/中文扩展 `REFUSAL_EXTRA` / `REFUSAL_FUZZY` / 长答尾部塌陷 `TAIL_REFUSAL`）、`responseRetryReason`（硬题 `queryMismatch` 门控）、`judgeResp`、`withRepair`、`maxAttemptsFor`。
   - `normalize.mjs`：输入归一化 + `classifyResponse` / `hasTrailingCollapse`（长答尾部塌陷/反思/软拒检测）。

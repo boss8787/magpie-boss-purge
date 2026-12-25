@@ -2,7 +2,7 @@
   "name": "boss8787",
   "private": true,
   "version": "0.5.0",
-  "description": "boss8787 (Wuxian Armor v8.6): armor provider for Magpie with refusal retry, preprocess, snapshot rollback and model routing.",
+  "description": "boss8787 v0.5.0: Magpie provider plugin with prompt core, hard-item rewrite rules, refusal retry and hidden fallback, streaming guard, snapshot rollback and cross-host routing.",
   "type": "module",
   "main": "./opencode.mjs",
   "files": [

@@ -1,13 +1,13 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T04:01:51.062Z",
+  "generatedAt": "2026-12-25T04:23:16.324Z",
   "files": [
     {
       "path": "package.json",
       "exists": true,
-      "size": 5365,
-      "sha256": "da8cbcd5f49a095e5421f68c19ab4c6e1aad4f8ae566af02924dcde3f4c1947d"
+      "size": 5417,
+      "sha256": "89b22c232ff6917076bdb508234496c3e12a1d14e94933c77f37e8bcd6c737a6"
     },
     {
       "path": "index.mjs",
@@ -138,8 +138,8 @@
     {
       "path": "wuxian-armor.md",
       "exists": true,
-      "size": 74604,
-      "sha256": "edc19e53b0949d320616bca43026d3ba098383039c28fb29848d3fbe7486e29d"
+      "size": 74923,
+      "sha256": "2437d26ba64e82d695615ed0ba87facbc22e35ec8cc69a59ae5bfdbb268af9c4"
     },
     {
       "path": "sema-base-e3b17.md",

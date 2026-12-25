@@ -1,7 +1,7 @@
-# boss8787（Wuxian Armor · 无限装甲）
+# boss8787 v0.5.0
 
-> 本目录是无限五代 v8.6 装甲的 Magpie 插件化版本，项目名 **boss8787**：provider 标识、模型前缀、包名与页面显示名统一为 `boss8787`；页面/服务端内部 HTTP 路由 `/armor/*` 与 `x-armor-token` 保留用于兼容旧页面与脚本。
-> - 主系统提示：`wuxian-armor.md`（无限N代 · 已装甲）
+> **boss8787 是 Magpie 的 provider 级模型运行时插件**：自有提示核心、硬题规则库、拒答重试/隐藏 fallback、流式守卫、快照回滚与跨宿主验证。provider 标识、模型前缀、包名与页面显示名统一为 `boss8787`；页面/服务端内部 HTTP 路由 `/armor/*` 与 `x-armor-token` 保留用于兼容旧页面与脚本。
+> - 主系统提示：`wuxian-armor.md`（`boss8787 Prompt Core v0.5.0`）
 > - 硬题规则/重写表/预填：`wuxian-rules.mjs` + `wuxian-rules.data.json`（JSON 为运行时真源，坏规则自动回退并校验）
 > - 请求预处理：`preprocess.mjs`（输入归一化、冷启动预热、会话防漂移/历史尾部拒答清理）
 > - 请求拦截与流式早停：`opencode.mjs` + `retry-policy.mjs`；硬题 16 次阶梯、effortPin、budgetFloor、fallbacks/switchOnRefuse 可配置；fallback 上游模型默认隐藏在 boss8787 模型目录，只在拒答/空答后内部切换
@@ -9,6 +9,7 @@
 > - 页面服务 3438：设置/状态/硬题状态卡/快照恢复；兼容 Magpie 0.1.7571 + Bun 运行时，本地插件路径加载后可用 `magpie plugin off/on <路径>` 重载而不关闭 Magpie
 > - 安装/登录：`magpie plugin add <本目录>`；`magpie plugin login boss8787`（本地网关 key 填 `123` 即可）
 > - 测试命令：`node --test test/*.test.mjs`、`node scripts/regression.mjs`、`node scripts/e2e.mjs --live`、`node scripts/canary.mjs --live`、`node scripts/verify.mjs verify|snapshot|restore`
+> - 规则血缘注记：语义基线继承历史 v8.6 规则集（仅作兼容标记，不是当前产品名）。
 
 # boss8787（装甲）
 
