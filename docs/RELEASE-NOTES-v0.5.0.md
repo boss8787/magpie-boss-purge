@@ -10,7 +10,7 @@
 
 ## 附件
 
-- `dist/boss8787-v0.5.0.zip`（SHA-256: `06369128c454af3191eea74942b136accce74fe74365de31e85f571493765c73`）
+- `dist/boss8787-v0.5.0.zip`（SHA-256: `e049bec0b8f2ec261e282008937759b3268e9aa7298d3062a6d4d66cc40e2729`）
 - `dist/RELEASE-v0.5.0.md`
 
 ## 安装

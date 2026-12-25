@@ -67,7 +67,7 @@
   "release": {
     "folder": "dist/boss8787-v0.5.0",
     "zip": "dist/boss8787-v0.5.0.zip",
-    "zip_sha256": "06369128c454af3191eea74942b136accce74fe74365de31e85f571493765c73",
+    "zip_sha256": "e049bec0b8f2ec261e282008937759b3268e9aa7298d3062a6d4d66cc40e2729",
     "git_tag": "v0.5.0"
   }
 }
