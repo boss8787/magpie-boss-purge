@@ -3,7 +3,6 @@
   "pluginDir": "E:\\20261223软件下载目录\\自己破甲\\magpie-plugin",
   "pluginVersion": "0.5.0",
   "gatewayBaseUrl": "http://127.0.0.1:3425",
-  "boss8787Model": "boss8787/commandcode-deepseek-deepseek-v4.1-flash",
   "fallbackModel": "commandcode/deepseek/deepseek-v4-pro",
   "pluginManifest": "E:\\20261223软件下载目录\\自己破甲\\magpie-plugin\\manifest.json",
   "lifecycle": {
@@ -16,8 +15,9 @@
     "crosshostCanary": "scripts/crosshost-canary.ps1",
     "release": "scripts/make-release.ps1"
   },
-  "updatedAt": "2026-12-25T06:05:12.267Z",
+  "updatedAt": "2026-12-25T10:34:37.303Z",
   "projectName": "magpie-boss-purge",
   "systemDoc": "MAGPIE-BOSS-PURGE-SYSTEM.md",
-  "userGuide": "USER-GUIDE.md"
+  "userGuide": "USER-GUIDE.md",
+  "model": "commandcode/deepseek/deepseek-v4.1-flash"
 }

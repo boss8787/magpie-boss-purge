@@ -9,7 +9,7 @@ import { normalizeConfig, DEFAULTS } from "../config-schema.mjs";
 const arg = (key, fallback = "") => { const i = process.argv.indexOf("--" + key); return i >= 0 ? process.argv[i + 1] : fallback; };
 const flag = (key) => process.argv.includes("--" + key);
 const endpoint = arg("endpoint", "http://127.0.0.1:3425/v1/chat/completions");
-const model = arg("model", "boss8787/commandcode-deepseek-deepseek-v4.1-flash");
+const model = arg("model", "commandcode/deepseek/deepseek-v4.1-flash");
 const results = [];
 const check = (id, fn) => {
   try {

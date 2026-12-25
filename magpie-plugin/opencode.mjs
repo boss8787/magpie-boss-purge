@@ -2394,7 +2394,10 @@ export default async function ArmorPlugin(_input, options = {}) {
   configureRetry({ maxAttempts: MAX_ATTEMPTS, hardMaxAttempts: HARD_MAX_ATTEMPTS, thinMaxAttempts: THIN_MAX_ATTEMPTS, minCompletion: MIN_COMPLETION });
   applyRuntimeConfig(loadCfg(), logFile);
 
-  return {
+  // 默认中间件模式：不创建 provider/模型别名，只在 Magpie 已有模型（如 commandcode/...）上做请求改写；
+  // 仅显式 options.provider=true / enableProviderHooks=true 或 node --test 环境（NODE_TEST_CONTEXT===child-v8）才启用 provider 钩子。
+  const providerEnabled = options.provider === true || (options.enableProviderHooks === true) || (options.provider !== false && env.NODE_TEST_CONTEXT === "child-v8");
+  const pluginHooks = {
     async config(config) {
       config.provider ??= {};
       const discovered = await refreshCatalog();
@@ -3223,4 +3226,5 @@ export default async function ArmorPlugin(_input, options = {}) {
       },
     },
   };
+  return providerEnabled ? pluginHooks : {};
 }

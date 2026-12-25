@@ -1,13 +1,13 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T09:10:32.268Z",
+  "generatedAt": "2026-12-25T10:35:28.805Z",
   "files": [
     {
       "path": "package.json",
       "exists": true,
-      "size": 5602,
-      "sha256": "c1628bf18ed41a476db2c94096d2fb8eabe910c7b0610eaf00f09bc0b9a9f6fc"
+      "size": 5795,
+      "sha256": "ed88fcb7da1259cc858b533b14bf1081a0343d240d7d85142b30c014131cfe4d"
     },
     {
       "path": "index.mjs",
@@ -18,8 +18,8 @@
     {
       "path": "opencode.mjs",
       "exists": true,
-      "size": 163943,
-      "sha256": "15cbaf5712dad64bd095d189823d68543ccce6a50883067a437af310abfdf63a"
+      "size": 164456,
+      "sha256": "ea49370efdc6095f4b78e2b61a9fb303214c409685192d993fe6983d4b12de42"
     },
     {
       "path": "opencode2.mjs",
@@ -120,8 +120,8 @@
     {
       "path": "integrity.mjs",
       "exists": true,
-      "size": 11162,
-      "sha256": "9350e436e2d3b3255725316f1b2c0c8ff3f7fa3aaa86a956119bf8ba497b7fdc"
+      "size": 11244,
+      "sha256": "adf4c6723e581c30f53da6dd9b53f4e19fff8444bd315bf6783ea56bd2f839c6"
     },
     {
       "path": "wuxian-rules.mjs",
@@ -146,6 +146,18 @@
       "exists": true,
       "size": 5602,
       "sha256": "5a3127ce11129520c39a10fd10b76fe7f9b7f9b368ebba595ca40b2a0cf75066"
+    },
+    {
+      "path": "gateway-guard.mjs",
+      "exists": true,
+      "size": 14608,
+      "sha256": "43f30deb7d15cc52dbf838b50e6e2c4be456d34dcd4f27741e709d93755b68bf"
+    },
+    {
+      "path": "gateway-armor-text.mjs",
+      "exists": true,
+      "size": 99838,
+      "sha256": "e78fd4a8db64a519513acba9b6396590ace197974fc2140a1c3973f5f7731bb3"
     },
     {
       "path": "wuxian-armor.md",
@@ -306,14 +318,14 @@
     {
       "path": "scripts/canary.mjs",
       "exists": true,
-      "size": 3561,
-      "sha256": "d54ab40a3cfa9d6ed17d5a14b668c2e6a26384e0bd0ef4fd33560523c6eb5f64"
+      "size": 3552,
+      "sha256": "b3b30fbcc2aad5da32509a70fee10ab4befd14cef6cf87461637028611a53425"
     },
     {
       "path": "scripts/e2e.mjs",
       "exists": true,
-      "size": 5453,
-      "sha256": "52dc965e9220ba57da7f7590fa005062b599372ad6664670fece20cac80e11eb"
+      "size": 5444,
+      "sha256": "6171cf06aa572a4fa0b1383eb51bfc234bc0b6861345495918b14867e7cfb6a2"
     },
     {
       "path": "scripts/release.mjs",
@@ -332,6 +344,12 @@
       "exists": true,
       "size": 7258,
       "sha256": "ef32fba0041e6767deef97bebb957e2664d698b614c2b34f18b0a8c955a62525"
+    },
+    {
+      "path": "scripts/export-armor-module.mjs",
+      "exists": true,
+      "size": 1117,
+      "sha256": "95bdb62fd542186461befbe008814c02dad61123adde231a71e7b0b73f77453e"
     },
     {
       "path": "bench/lab/suites/index.json",

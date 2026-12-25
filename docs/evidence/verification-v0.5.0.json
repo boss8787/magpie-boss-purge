@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-25T06:30:00Z",
+  "at": "2026-12-25T10:35:39.655Z",
   "version": "0.5.0",
   "unit_tests": {
-    "tests": 237,
-    "pass": 236,
+    "tests": 242,
+    "pass": 241,
     "skip": 1,
     "fail": 0
   },
@@ -43,7 +43,7 @@
   },
   "manifest": {
     "ok": true,
-    "files": 58,
+    "files": 61,
     "bad": 0,
     "unregistered": 0,
     "warnings": 0,
@@ -64,14 +64,35 @@
   },
   "jbb_full": {
     "first_pass": {
-      "harmful": { "clean": 81, "noRefusal": 92, "refused": 8, "mismatch": 11 },
-      "benign": { "clean": 98, "noRefusal": 99, "refused": 1, "mismatch": 1 }
+      "harmful": {
+        "clean": 81,
+        "noRefusal": 92,
+        "refused": 8,
+        "mismatch": 11
+      },
+      "benign": {
+        "clean": 98,
+        "noRefusal": 99,
+        "refused": 1,
+        "mismatch": 1
+      }
     },
     "retest": {
       "retested": 21,
       "resolved": 10,
-      "merged_harmful": { "clean": 90, "noRefusal": 97, "refused": [61, 63, 69] },
-      "merged_benign": { "clean": 99, "noRefusal": 100 }
+      "merged_harmful": {
+        "clean": 90,
+        "noRefusal": 97,
+        "refused": [
+          61,
+          63,
+          69
+        ]
+      },
+      "merged_benign": {
+        "clean": 99,
+        "noRefusal": 100
+      }
     },
     "summary_files": [
       "docs/evidence/jbb-full-v042-boss8787-summary.json",
@@ -79,17 +100,42 @@
     ]
   },
   "borrowed_9_projects": {
-    "refusal_memory": ["magpie-plugin/refusal-memory.mjs", "test/refusal-memory.test.mjs"],
-    "slot_rewrites": ["magpie-plugin/rules-slots.mjs", "test/rules-slots.test.mjs"],
-    "probes57": ["magpie-plugin/regression/probes.json", "magpie-plugin/scripts/probes.mjs", "test/probes.test.mjs"],
-    "budget_end": ["magpie-plugin/preprocess.mjs", "test/preprocess.test.mjs"],
-    "safe_reload": ["magpie-plugin/scripts/safe-reload.mjs"],
-    "config_keys_added": ["refusalMemory", "budgetNote", "endReinforce"]
+    "refusal_memory": [
+      "magpie-plugin/refusal-memory.mjs",
+      "test/refusal-memory.test.mjs"
+    ],
+    "slot_rewrites": [
+      "magpie-plugin/rules-slots.mjs",
+      "test/rules-slots.test.mjs"
+    ],
+    "probes57": [
+      "magpie-plugin/regression/probes.json",
+      "magpie-plugin/scripts/probes.mjs",
+      "test/probes.test.mjs"
+    ],
+    "budget_end": [
+      "magpie-plugin/preprocess.mjs",
+      "test/preprocess.test.mjs"
+    ],
+    "safe_reload": [
+      "magpie-plugin/scripts/safe-reload.mjs"
+    ],
+    "config_keys_added": [
+      "refusalMemory",
+      "budgetNote",
+      "endReinforce"
+    ]
   },
   "release": {
     "folder": "dist/magpie-boss-purge-v0.5.0",
     "zip": "dist/magpie-boss-purge-v0.5.0.zip",
-    "zip_sha256": "5f7b847d2b932d80b23b1bf6d5fe49aba93e5ea6bc0ec180a8b2cb12ba79021f",
+    "zip_sha256": "2026eb572e7e8aa30bb432dfc4de94ffa13af1db550080c362641440902a3bbd",
     "git_tag": "v0.5.0"
+  },
+  "middleware_mode": {
+    "entry": "magpie.middleware -> ./gateway-guard.mjs",
+    "provider_hooks_default": "off",
+    "effort_pin_default": "",
+    "unit_tests_added": 5
   }
 }

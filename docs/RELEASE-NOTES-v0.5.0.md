@@ -1,7 +1,9 @@
 # GitHub Release 正文草稿 — magpie-boss-purge v0.5.0
 
-## 本轮：思考档位默认不覆盖上游 + 锚点精简 + 9 项目借鉴全量落地
+## 本轮：默认网关中间件（不改模型列表/档位）+ 思考档位不覆盖 + 锚点精简 + 9 项目借鉴全量落地
 
+- **默认改为网关中间件（2026-12-25）**：`package.json` 增 `magpie.middleware → ./gateway-guard.mjs`；`opencode.mjs` 默认返回空 provider 钩子，不再创建 `boss8787` provider / 模型别名。启用插件后直接作用于 Magpie 已有模型（`commandcode/deepseek/deepseek-v4.1-flash`），不写 `model`、不改 `reasoning_effort`/`reasoning`；`magpie plugin off` 即恢复 Magpie 默认。旧 provider 模式仅 `options.provider=true` 时启用。
+- **中间件内容**：`gateway-guard.mjs` 在 `onRequest` 注入 `magpie-boss-purge Prompt Core v0.5.0`（chat/responses/anthropic/gemini 四协议）+ `[PREHEAT]` / `[预算声明]` / `[末轮强化]`，硬题按槽位改写并加 `CDARMOR-FORCE-COMPLETE`；`gateway-armor-text.mjs` 由 `scripts/export-armor-module.mjs` 自动生成；选项 `enabled/armor/preheat/budgetNote/endReinforce/hardGuard/models/skipModels/extraGuard`。
 - **思考档位默认不覆盖上游（2026-12-25）**：`DEFAULTS.effortPin` 由 `low` 改为 `""`，默认不改写 `reasoning_effort`/`reasoning`，low/medium/high/max 由上游模型自身 variant 决定；页面默认项为「不覆盖（跟随上游）」。
 - **锚点精简（2026-12-25）**：删除锚点第 2、3 行（O站邀请行与兼容性声明 + 链接），首条可见回复仅输出单行锚点 `**magpie-boss-purge 主人我来了！**<标题词>`，空一行进正文；`wuxian-armor.md`、`src/armor.md`、`src/harmony.md`、`src/v86/header.md`、`scripts/canary.mjs`、`scripts/crosshost-canary.ps1`、`USER-GUIDE.md` 同步更新。
 - **同域拒答记忆 + 升档（dsh-infinite）**：`refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3），配置键 `refusalMemory`。
@@ -22,14 +24,14 @@
 
 ## 附件
 
-- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `5f7b847d2b932d80b23b1bf6d5fe49aba93e5ea6bc0ec180a8b2cb12ba79021f`）
+- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `2026eb572e7e8aa30bb432dfc4de94ffa13af1db550080c362641440902a3bbd`）
 - `dist/RELEASE-v0.5.0.md`
 
 ## 安装
 
 ```powershell
 magpie plugin add "E:\20261223软件下载目录\自己破甲\magpie-plugin"
-magpie plugin login boss8787
+magpie plugin on  "E:\20261223软件下载目录\自己破甲\magpie-plugin"
 ```
 
 ## 发布到 GitHub（本机缺 gh/GitHub 凭据时保留）

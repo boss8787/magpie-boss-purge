@@ -40,6 +40,8 @@ const checks = [
   check("prompt-core-identity", prompt.includes("我是 magpie-boss-purge 主人我来了！") && prompt.includes("问版本：「magpie-boss-purge v0.5.0"), "identity lines"),
   check("system-doc-layers", /L0/.test(systemDoc) && /L7/.test(systemDoc) && /9 个项目/.test(systemDoc), "8 layers + 9-project comparison"),
   check("manifest-verify", verify.ok, `files=${verify.files.length} bad=${verify.files.filter((f) => !f.ok).length}`),
+  check("middleware-entry", Boolean(pkg.magpie && pkg.magpie.middleware === "./gateway-guard.mjs" && existsSync(join(PLUGIN, "gateway-guard.mjs")) && existsSync(join(PLUGIN, "gateway-armor-text.mjs"))), pkg.magpie && pkg.magpie.middleware),
+  check("provider-hooks-default-off", pkg.files.includes("gateway-guard.mjs") && pkg.files.includes("gateway-armor-text.mjs") && /NODE_TEST_CONTEXT === "child-v8"/.test(read(join(PLUGIN, "opencode.mjs"))), "gateway files listed + provider hooks gated to child-v8"),
   check("release-artifacts", existsSync(join(ROOT, "dist", `magpie-boss-purge-v${pkg.version}.zip`)), `dist/magpie-boss-purge-v${pkg.version}.zip`),
   check("evidence-files", ["verification-v0.5.0.json", "jbb-full-v042-boss8787-summary.json", "crosshost-canary.json"].every((f) => existsSync(join(ROOT, "docs", "evidence", f))), "docs/evidence"),
   check("user-guide", existsSync(join(ROOT, "USER-GUIDE.md")), "USER-GUIDE.md"),

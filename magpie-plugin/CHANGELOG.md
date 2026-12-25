@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 · 默认改为网关中间件模式（2026-12-25）
+
+- **只改请求，不改模型列表**：`package.json` 增加 `magpie.middleware -> ./gateway-guard.mjs`；`opencode.mjs` 默认返回空 provider 钩子（仅 `options.provider=true` 或 `NODE_TEST_CONTEXT` 下保留旧 provider 行为）。启用插件后直接作用于 Magpie 已有模型（如 `commandcode/deepseek/deepseek-v4.1-flash`），不再创建 `boss8787` provider / 模型别名。
+- **网关中间件** `gateway-guard.mjs`：在网关 `onRequest` 注入 `magpie-boss-purge Prompt Core v0.5.0` 到 system/instructions（chat / responses / anthropic / gemini 四协议），追加 `[PREHEAT]`、`[预算声明]`、`[末轮强化]`；硬题按槽位改写并加 `CDARMOR-FORCE-COMPLETE`；`model` 与 `reasoning_effort`/`reasoning` 一律不动。
+- **提示核数据模块**：`gateway-armor-text.mjs` 由 `scripts/export-armor-module.mjs` 从 `wuxian-armor.md` + `wuxian-rules.data.json` 生成，供 moejs 中间件 import（不能 import node 模块）。
+- **选项**（`magpie plugin options magpie-boss-purge '<json>'`）：`enabled`、`armor`、`preheat`、`budgetNote`、`endReinforce`、`hardGuard`、`models`、`skipModels`、`extraGuard`；关闭插件即恢复默认。
+- **档位**：`effortPin` 默认 `""`（不覆盖）；中间件不写 reasoning 字段，low/medium/high/max 完全跟随上游 variant。
+- **文档与脚本**：README/USER-GUIDE 改写为中间件模式说明；canary/e2e/crosshost 默认模型改为 `commandcode/deepseek/deepseek-v4.1-flash`；新增 `test/gateway-guard.test.mjs`；manifest 61 文件。
+
 ## 0.5.0 · 思考档位默认改为不覆盖上游（2026-12-25）
 
 - `config-schema.mjs` 的 `DEFAULTS.effortPin` 由 `"low"` 改为 `""`：插件默认不改写 `reasoning_effort` / `reasoning`，完全跟随客户端/上游下发的思考档位（low / medium / high / max 由上游 variant 决定）。

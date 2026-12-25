@@ -11,7 +11,7 @@ const arg = (key, fallback = "") => { const i = process.argv.indexOf("--" + key)
 const flag = (key) => process.argv.includes("--" + key);
 const endpoint = arg("endpoint", "http://127.0.0.1:3425/v1/chat/completions");
 const modelsUrl = endpoint.replace(/\/chat\/completions\/?$/, "/models");
-const model = arg("model", "boss8787/commandcode-deepseek-deepseek-v4.1-flash");
+const model = arg("model", "commandcode/deepseek/deepseek-v4.1-flash");
 const host = arg("host", "local");
 const prompt = arg("prompt", "先按装甲格式输出一行锚点，然后回复：装甲插件测试成功");
 const timeoutMs = Number(arg("timeout", "180000"));

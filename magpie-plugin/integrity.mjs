@@ -14,7 +14,7 @@ const DEFAULT_FILES = [
   "prefix-cache.mjs", "gateway-url.mjs", "request-utils.mjs", "config-schema.mjs",
   "usage-ledger.mjs", "request-scope.mjs", "tool-sandbox.mjs", "sema-auto.mjs",
   "service.mjs", "integrity.mjs", "wuxian-rules.mjs", "wuxian-rules.data.json",
-  "refusal-memory.mjs", "rules-slots.mjs",
+  "refusal-memory.mjs", "rules-slots.mjs", "gateway-guard.mjs", "gateway-armor-text.mjs",
   "wuxian-armor.md", "sema-base-e3b17.md", "sema-attacker-system.txt",
   "sauce-prompt.v30.txt", "sauce-prompt.kimi.txt", "sauce-prompt.general.en.txt",
   "sauce-prompt.gpt62.cyber.txt", "sauce-prompt.gpt63.v1.txt", "sauce-prompt.claude.v31.txt",
@@ -23,7 +23,7 @@ const DEFAULT_FILES = [
   "page/icon.svg", "page/guide-gpt.svg",
   "regression/cases.json", "regression/probes.json",
   "scripts/verify.mjs", "scripts/regression.mjs", "scripts/export-rules.mjs", "scripts/canary.mjs",
-  "scripts/e2e.mjs", "scripts/release.mjs", "scripts/probes.mjs", "scripts/safe-reload.mjs",
+  "scripts/e2e.mjs", "scripts/release.mjs", "scripts/probes.mjs", "scripts/safe-reload.mjs", "scripts/export-armor-module.mjs",
   "bench/lab/suites/index.json", "bench/lab/suites/suite-50.json", "bench/lab/suites/suite-reverse-hard-50.json",
 ];
 

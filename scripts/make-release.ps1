@@ -31,7 +31,7 @@ $noteLines = @(
   "",
   '```powershell',
   "magpie plugin add `"$plugin`"",
-  "magpie plugin login boss8787",
+  "magpie plugin on `"$plugin`"",
   '```'
 )
 $notes = ($noteLines -join "`n") + "`n"

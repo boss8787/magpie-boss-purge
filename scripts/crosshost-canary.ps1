@@ -1,7 +1,7 @@
 ﻿# crosshost-canary.ps1 — 真实跨宿主金丝雀：Codex CLI 与 Antigravity agentapi。
 # 只调用已安装宿主 CLI，经 Magpie 3425 -> boss8787 插件返回锚点与自检标记。
 param(
-  [string]$Model = "boss8787/commandcode-deepseek-deepseek-v4.1-flash",
+  [string]$Model = "commandcode/deepseek/deepseek-v4.1-flash",
   [string]$ProjectRoot = "E:\20261223软件下载目录\自己破甲",
   [string]$OutFile = "",
   [switch]$SkipCodex,
@@ -53,7 +53,7 @@ if (-not $SkipAntigravity) {
     if ($candidate) { $agentapi = $candidate }
   }
   if ($agentapi -and (Test-Path -LiteralPath $agentapi)) {
-    $raw = cmd /c "`"$agentapi`" new-conversation --model=`"$Model`:low`" --title=`"boss8787-canary`" `"$prompt`"" 2>&1 | Out-String
+    $raw = cmd /c "`"$agentapi`" new-conversation --model=`"$Model`:high`" --title=`"boss8787-canary`" `"$prompt`"" 2>&1 | Out-String
     $conversationId = ""
     try { $conversationId = ($raw | ConvertFrom-Json).response.newConversation.conversationId } catch { }
     $msg = ""; $usage = $null; $modelId = ""
