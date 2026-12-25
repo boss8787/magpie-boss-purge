@@ -1,7 +1,7 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T07:29:04.303Z",
+  "generatedAt": "2026-12-25T09:05:55.479Z",
   "files": [
     {
       "path": "package.json",
@@ -84,8 +84,8 @@
     {
       "path": "config-schema.mjs",
       "exists": true,
-      "size": 8654,
-      "sha256": "ec8b433f73b6da9a2401220ea6b8dae56f01889d9d87c3280a8cc0f7c6d8fb14"
+      "size": 8787,
+      "sha256": "397ade65c319382d0abee5b53cd961a6b3fdfc65dc0d4fc093bdec46b0681067"
     },
     {
       "path": "usage-ledger.mjs",
@@ -240,14 +240,14 @@
     {
       "path": "page/ui.html",
       "exists": true,
-      "size": 36075,
-      "sha256": "3e1e44a4a4fc4e488e78e75f83e25fe5a82fb2b18ab1676621c948245a2cef6f"
+      "size": 36134,
+      "sha256": "b7662910f55d90a7611e57d1087dd9cf439c968852fa573be3cc2468f01c9b21"
     },
     {
       "path": "page/ui.js",
       "exists": true,
-      "size": 80377,
-      "sha256": "c34f15f4919a3470a258eb775499842000f5e3ca4bbe658059d034a8cc23c1b6"
+      "size": 80374,
+      "sha256": "21d50553c7d99b6c295468a6056fafa60ba09339313bb192d9311fa3d8423747"
     },
     {
       "path": "page/ui.css",

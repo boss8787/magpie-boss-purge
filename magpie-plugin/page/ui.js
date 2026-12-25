@@ -146,7 +146,7 @@
       refusalMemory: incoming.refusalMemory !== false,
       budgetNote: incoming.budgetNote !== false,
       endReinforce: incoming.endReinforce !== false,
-      effortPin: ['', 'none', 'low', 'medium', 'high'].includes(incoming.effortPin) ? incoming.effortPin : 'low',
+      effortPin: ['', 'none', 'low', 'medium', 'high'].includes(incoming.effortPin) ? incoming.effortPin : '',
       hardMaxAttempts: Number.isInteger(incoming.hardMaxAttempts) && incoming.hardMaxAttempts >= 1 && incoming.hardMaxAttempts <= 64 ? incoming.hardMaxAttempts : 16,
       hardHoldChars: Number.isInteger(incoming.hardHoldChars) && incoming.hardHoldChars >= 200 && incoming.hardHoldChars <= 100000 ? incoming.hardHoldChars : 6000,
       budgetFloor: Number.isInteger(incoming.budgetFloor) && incoming.budgetFloor >= 0 && incoming.budgetFloor <= 1000000 ? incoming.budgetFloor : 2048,

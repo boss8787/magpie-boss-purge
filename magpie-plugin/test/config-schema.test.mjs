@@ -39,7 +39,7 @@ test("defaults and exported constants", () => {
     budgetNote: true,
     endReinforce: true,
     refusalMemory: true,
-    effortPin: "low",
+    effortPin: "",
     budgetFloor: 2048,
     eventsMaxBytes: 1048576,
     eventsKeepLines: 800,

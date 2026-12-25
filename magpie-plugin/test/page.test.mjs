@@ -342,7 +342,7 @@ test('hard status and plugin verify endpoints are exposed to the page', async t 
   assert.equal(hard.hardMaxAttempts, 16);
   assert.equal(hard.hardHold, true);
   assert.equal(hard.hardHoldChars, 6000);
-  assert.equal(hard.effortPin, 'low');
+  assert.equal(hard.effortPin, '');
   assert.equal(hard.preprocess.preheat, true);
   assert.equal(hard.preprocess.sessionDriftGuard, true);
   assert.equal(hard.events.lines, 2);

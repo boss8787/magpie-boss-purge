@@ -26,7 +26,8 @@ export const DEFAULTS = Object.freeze({
   budgetNote: true,
   endReinforce: true,
   refusalMemory: true,
-  effortPin: "low",
+  // 不覆盖上游：effort 由客户端/模型自己的 variant 决定；为空值时插件不改写 reasoning_effort / reasoning。
+  effortPin: "",
   budgetFloor: 2048,
   eventsMaxBytes: 1048576,
   eventsKeepLines: 800,

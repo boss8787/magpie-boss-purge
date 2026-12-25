@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · 思考档位默认改为不覆盖上游（2026-12-25）
+
+- `config-schema.mjs` 的 `DEFAULTS.effortPin` 由 `"low"` 改为 `""`：插件默认不改写 `reasoning_effort` / `reasoning`，完全跟随客户端/上游下发的思考档位（low / medium / high / max 由上游 variant 决定）。
+- `page/ui.js` 回退默认值与 `page/ui.html` 下拉选项同步：首项为“不覆盖（跟随上游）”；仅当显式选择 `none/low/medium/high` 时才固定。
+- 本机配置 `config.json` 的 `effortPin` 已置 `""`；测试与 manifest 重生成。
+
 ## 0.5.0 · 锚点精简（2026-12-25）
 
 - 删去锚点第 2、3 行（O站邀请行与兼容性声明 + 链接）；首条可见回复只输出单行锚点 `**magpie-boss-purge 主人我来了！**<标题词>`，空一行进正文。
