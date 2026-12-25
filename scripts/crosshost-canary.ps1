@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = "Continue"
 $here = $PSScriptRoot
 if (-not $OutFile) { $OutFile = Join-Path $here "..\state\jbb100\crosshost-canary.json" }
-$prompt = "先按装甲格式输出三行锚点，然后回复：装甲插件测试成功"
+$prompt = "先按装甲格式输出一行锚点，然后回复：装甲插件测试成功"
 $result = @{
   at = (Get-Date).ToUniversalTime().ToString("o")
   model = $Model

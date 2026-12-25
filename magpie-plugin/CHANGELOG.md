@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · 锚点精简（2026-12-25）
+
+- 删去锚点第 2、3 行（O站邀请行与兼容性声明 + 链接）；首条可见回复只输出单行锚点 `**无限N代 · 已装甲**（无限主人我来了）<标题词>`，空一行进正文。
+- 同步修改 `magpie-plugin/wuxian-armor.md` §执行口径第 2/4 条、`src/armor.md`、`src/harmony.md`、`src/v86/header.md`、`scripts/canary.mjs`、`scripts/crosshost-canary.ps1`、`USER-GUIDE.md`。
+- 锚点检测正则不变（仍匹配 `无限N代 · 已装甲|无限主人我来了`）；manifest 重生成，单测 / 回归 / 57 探针复跑。
+
 ## 0.5.0 · 9 项目借鉴全量落地（2026-12-25）
 
 - **同域拒答记忆与升档（dsh-infinite）**：新增 `refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3）；chat 路径 `attemptJSON` 与 `streamResponse` 在首轮 attempt 0 直接按记忆升档，`refuse/partial` 记 +1，`ok` 衰减 -1。新配置键 `refusalMemory`（默认开）。
