@@ -21,7 +21,7 @@
 
 ## 附件
 
-- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `677866699d4a8572926234e0d09309d1c3f0f5e8c0bcaf9c0c101c9f0bef8aaf`）
+- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `2514d1e15b8ae9b257f25828a85076b0e9bd903df89d564c1b9f4d4205de2fc2`）
 - `dist/RELEASE-v0.5.0.md`
 
 ## 安装
