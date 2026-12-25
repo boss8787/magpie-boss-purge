@@ -72,11 +72,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hg552/magpie-armor.git"
+    "url": "git+https://github.com/boss8787/boss8787.git"
   },
-  "homepage": "https://github.com/hg552/magpie-armor/releases",
+  "homepage": "https://github.com/boss8787/boss8787/releases",
   "bugs": {
-    "url": "https://github.com/hg552/magpie-armor/issues"
+    "url": "https://github.com/boss8787/boss8787/issues"
   },
   "engines": {
     "magpie": ">=0.1.5918"

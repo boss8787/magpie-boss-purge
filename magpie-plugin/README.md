@@ -17,7 +17,7 @@
 
 boss8787 是 Magpie 的模型插件。它把你已有的模型列在 `boss8787/` 下，方便你管理请求、查看耗时和控制用量。**它不提供 GPT 账号或模型额度。**
 
-[直接看 GPT 改写](#gpt-rewrite) · [下载最新版](https://github.com/hg552/magpie-armor/releases/latest) · [TG 群](https://t.me/+S6yUJOk3lYNkODk0) · [反馈问题](https://github.com/hg552/magpie-armor/issues)
+[直接看 GPT 改写](#gpt-rewrite) · [下载最新版](https://github.com/boss8787/boss8787/releases/latest) · [TG 群](https://t.me/+S6yUJOk3lYNkODk0) · [反馈问题](https://github.com/boss8787/boss8787/issues)
 
 ## 安装与启动
 
@@ -107,4 +107,4 @@ SEMA-Auto 改的是**发给目标模型的问题**。启用后，选中的模型
 
 **怎么反馈问题？**
 
-打开 boss8787 → 设置 → 预算与数据 → **下载详尽日志**。提交 [Issue](https://github.com/hg552/magpie-armor/issues) 时附上版本、模型名、出错时间和复现步骤。分享日志或截图前，请遮住密钥、账号和私人对话。
+打开 boss8787 → 设置 → 预算与数据 → **下载详尽日志**。提交 [Issue](https://github.com/boss8787/boss8787/issues) 时附上版本、模型名、出错时间和复现步骤。分享日志或截图前，请遮住密钥、账号和私人对话。
