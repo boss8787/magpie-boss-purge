@@ -1,0 +1,16 @@
+# runtime and backups (kept local, not in git)
+backups/
+dist/
+state/
+archive/
+skills/
+src/
+armor/
+
+# windows / node noise
+*.tmp
+*.bak
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

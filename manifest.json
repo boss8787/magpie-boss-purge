@@ -1,0 +1,21 @@
+{
+  "mode": "magpie-plugin",
+  "pluginDir": "E:\\20261223软件下载目录\\自己破甲\\magpie-plugin",
+  "pluginVersion": "0.5.0",
+  "gatewayBaseUrl": "http://127.0.0.1:3425",
+  "boss8787Model": "boss8787/commandcode-deepseek-deepseek-v4.1-flash",
+  "fallbackModel": "commandcode/deepseek/deepseek-v4-pro",
+  "pluginManifest": "E:\\20261223软件下载目录\\自己破甲\\magpie-plugin\\manifest.json",
+  "lifecycle": {
+    "install": "install-local.ps1",
+    "verify": "magpie-plugin/scripts/verify.mjs verify",
+    "restore": "restore-local.ps1",
+    "snapshot": "magpie-plugin/scripts/verify.mjs snapshot",
+    "status": "status-local.ps1",
+    "probe": "probe-local.ps1",
+    "crosshostCanary": "scripts/crosshost-canary.ps1",
+    "release": "scripts/make-release.ps1"
+  },
+  "updatedAt": "2026-12-25T04:03:55.014Z",
+  "projectName": "boss8787"
+}

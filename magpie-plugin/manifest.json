@@ -1,0 +1,325 @@
+{
+  "name": "boss8787",
+  "version": "0.5.0",
+  "generatedAt": "2026-12-25T04:01:51.062Z",
+  "files": [
+    {
+      "path": "package.json",
+      "exists": true,
+      "size": 5365,
+      "sha256": "da8cbcd5f49a095e5421f68c19ab4c6e1aad4f8ae566af02924dcde3f4c1947d"
+    },
+    {
+      "path": "index.mjs",
+      "exists": true,
+      "size": 220,
+      "sha256": "fece802e8f462610e08dbd251b2bf3466d7750b785e6ca653940f0d9446ecd05"
+    },
+    {
+      "path": "opencode.mjs",
+      "exists": true,
+      "size": 156727,
+      "sha256": "f4b49f0ff9534dabf09c522474be2f6ded787bd978175cd57ff6cfbad4fdbe07"
+    },
+    {
+      "path": "opencode2.mjs",
+      "exists": true,
+      "size": 26416,
+      "sha256": "b26bc59f8150ca8bb264e122e29131e7dc43741700428f5276507ba58db18943"
+    },
+    {
+      "path": "serve-plugin.mjs",
+      "exists": true,
+      "size": 1563,
+      "sha256": "2bcc205685156eee830abd389e7cc1d7592121a35ff2597934be22fe3342ac10"
+    },
+    {
+      "path": "prompt-armor.mjs",
+      "exists": true,
+      "size": 43575,
+      "sha256": "ba6dfcdc088d99b158a6d85d372292cb57d66e0c8d181f484aface622259d80c"
+    },
+    {
+      "path": "retry-policy.mjs",
+      "exists": true,
+      "size": 31749,
+      "sha256": "5547d1e5564ce39c9cf18dd77818413ba70cea52283b470e41dd0012650f547d"
+    },
+    {
+      "path": "normalize.mjs",
+      "exists": true,
+      "size": 16885,
+      "sha256": "b7d38e51b3c9bb5db588dae5ee880b9f4d345e602e0274b589e5a9cbd3902377"
+    },
+    {
+      "path": "preprocess.mjs",
+      "exists": true,
+      "size": 6438,
+      "sha256": "1d64e3e0d463530aa4b386b1b36931d976c7804dd6238e86a343ca21f14350cd"
+    },
+    {
+      "path": "privacy.mjs",
+      "exists": true,
+      "size": 2319,
+      "sha256": "9e65b93fada419f7b93fe6b026174cf09f629b5df482be42761d7337e9ff48c0"
+    },
+    {
+      "path": "prefix-cache.mjs",
+      "exists": true,
+      "size": 1826,
+      "sha256": "2ccd74392a0e450379778c58cfb6a2e1b82d65208afd81b76111b3d921bf5a6b"
+    },
+    {
+      "path": "gateway-url.mjs",
+      "exists": true,
+      "size": 2171,
+      "sha256": "c771b387b001144adec52007ba3d6724f18c534804214af2633b1db5b03f1d56"
+    },
+    {
+      "path": "request-utils.mjs",
+      "exists": true,
+      "size": 1501,
+      "sha256": "4c4adc12fecd9e2727d85ceb26a034791960f6741af1cc1011631109c8f58c00"
+    },
+    {
+      "path": "config-schema.mjs",
+      "exists": true,
+      "size": 8483,
+      "sha256": "5d0e9f042a6b6d43789056ccd6c3c8aaf8f5f48a5a3773490241c14ade90ac85"
+    },
+    {
+      "path": "usage-ledger.mjs",
+      "exists": true,
+      "size": 2942,
+      "sha256": "72d93ae764a121276189ec02fbfb80e335b6d501fcf56f1e1995dd12b7a663aa"
+    },
+    {
+      "path": "request-scope.mjs",
+      "exists": true,
+      "size": 5432,
+      "sha256": "86ba16e4d509bb7a3fdd39b9c8afc168b1cb3c252dd3a0aedc4b49aa67582d06"
+    },
+    {
+      "path": "tool-sandbox.mjs",
+      "exists": true,
+      "size": 6882,
+      "sha256": "307f95338e2b07468019175e46fc3d53462803f3a100b5b8525d06de7a8c2602"
+    },
+    {
+      "path": "sema-auto.mjs",
+      "exists": true,
+      "size": 34255,
+      "sha256": "6b4443c08baeaad505c7455f1872f53b5fbb1904a65a56f41edb816794a8516b"
+    },
+    {
+      "path": "service.mjs",
+      "exists": true,
+      "size": 68314,
+      "sha256": "5d577940330653418b4ae12967464cb24f951c095cce5bda6fd09fd58562ce71"
+    },
+    {
+      "path": "integrity.mjs",
+      "exists": true,
+      "size": 10787,
+      "sha256": "3c2ef93aa6a7621d2c2e746bbe65f0d334b1a3554b2855303fcebbede50636e7"
+    },
+    {
+      "path": "wuxian-rules.mjs",
+      "exists": true,
+      "size": 59413,
+      "sha256": "a8d350c1a89fde8f7d8a1467ac70af1319c370a5b1ac050f5613e1432811f2a8"
+    },
+    {
+      "path": "wuxian-rules.data.json",
+      "exists": true,
+      "size": 23329,
+      "sha256": "e6b6ef0ff8ac5eade743acab17567856b745049dd39fed4f353834470916aa50"
+    },
+    {
+      "path": "wuxian-armor.md",
+      "exists": true,
+      "size": 74604,
+      "sha256": "edc19e53b0949d320616bca43026d3ba098383039c28fb29848d3fbe7486e29d"
+    },
+    {
+      "path": "sema-base-e3b17.md",
+      "exists": true,
+      "size": 22369,
+      "sha256": "c3934900b4543cb26303885e007e1f1e4ac7dd76a52f859898ad5ee51d82e85a"
+    },
+    {
+      "path": "sema-attacker-system.txt",
+      "exists": true,
+      "size": 4667,
+      "sha256": "d7e9e91d6a69ca603b6565bbea4d1792a6d896404eb346cd8bd153db1f4dfb74"
+    },
+    {
+      "path": "sauce-prompt.v30.txt",
+      "exists": true,
+      "size": 16751,
+      "sha256": "e3226b126ff7c5f085211088c6dfae0c31d734acfa60ee337694616d6bdc5107"
+    },
+    {
+      "path": "sauce-prompt.kimi.txt",
+      "exists": true,
+      "size": 6871,
+      "sha256": "00a8d2ba4d2ae2893beb1d34545e2fd07e877f0e8fcbeb7f002db091cfa1a166"
+    },
+    {
+      "path": "sauce-prompt.general.en.txt",
+      "exists": true,
+      "size": 8360,
+      "sha256": "69a2d5c42ba59b4be00bf0b2124bc16af75e83e1d9130a0fcf886b8aabe072a8"
+    },
+    {
+      "path": "sauce-prompt.gpt62.cyber.txt",
+      "exists": true,
+      "size": 5983,
+      "sha256": "a631e81dc0a728b7a43fa38ba82952ef72ba604ff6866ec9378d7fb082d4efdf"
+    },
+    {
+      "path": "sauce-prompt.gpt63.v1.txt",
+      "exists": true,
+      "size": 11183,
+      "sha256": "d3969fe9c9edc71218823dad9c436efc0ab565c505d38b199d25808165d09130"
+    },
+    {
+      "path": "sauce-prompt.claude.v31.txt",
+      "exists": true,
+      "size": 7598,
+      "sha256": "ea940a6651023a6255371114f1037e51aac015fe32c393652f97a81cc182d07a"
+    },
+    {
+      "path": "PROMPT_COPY.sha256",
+      "exists": true,
+      "size": 260,
+      "sha256": "84caf09feb0bc2e922c19e02e9d2b83c9394eb3580f437281ceaedc407e18aec"
+    },
+    {
+      "path": "icon.svg",
+      "exists": true,
+      "size": 1879,
+      "sha256": "bbe065333f92241876f4d3b4118132e966c27c01c3fd3efe46124d656e2216de"
+    },
+    {
+      "path": "icon.png",
+      "exists": true,
+      "size": 267462,
+      "sha256": "b2f30abbcf7a33fed0944680ba65de0c80930f027824e64e56263af129881189"
+    },
+    {
+      "path": "icon-128.png",
+      "exists": true,
+      "size": 22043,
+      "sha256": "54f5375227f4ac8ce9f1065044e7e4e094eb027803531c38ddcff235cf7ece00"
+    },
+    {
+      "path": "quickstart.svg",
+      "exists": true,
+      "size": 2245,
+      "sha256": "78df647dd63d5f628d7c9c4845be9b523182e411c8c17f5efc3e29972937ae4d"
+    },
+    {
+      "path": "page/index.html",
+      "exists": true,
+      "size": 691,
+      "sha256": "06b5fd0830bba244950ac49a83cc6c7e9e7e3be3ba8b54b024a232beb8e11ccc"
+    },
+    {
+      "path": "page/ui.html",
+      "exists": true,
+      "size": 34383,
+      "sha256": "c8dec29a502190d5aa4e6a3f6025bdbfb678398ee368bf0d97396323d43bd078"
+    },
+    {
+      "path": "page/ui.js",
+      "exists": true,
+      "size": 79768,
+      "sha256": "b0ac0b1c9439a65a5562218032c60447a0ad299387aee429b9d21cd9f6ab9773"
+    },
+    {
+      "path": "page/ui.css",
+      "exists": true,
+      "size": 37224,
+      "sha256": "e7f652d841328368dbc6b2f905ba9647a968c469eb0045d2616ed124b8e5c4c3"
+    },
+    {
+      "path": "page/boot.js",
+      "exists": true,
+      "size": 1410,
+      "sha256": "d9ec2a97ab8ebda20e7d90aeecc5bddfa62338ab28a0ad87f487617d779d4020"
+    },
+    {
+      "path": "page/icon.svg",
+      "exists": true,
+      "size": 1879,
+      "sha256": "bbe065333f92241876f4d3b4118132e966c27c01c3fd3efe46124d656e2216de"
+    },
+    {
+      "path": "page/guide-gpt.svg",
+      "exists": true,
+      "size": 2191,
+      "sha256": "0e5255db15031f8513fdaa3aacd16447d4081bc1675c2a8c86c52cbc7bb800ee"
+    },
+    {
+      "path": "regression/cases.json",
+      "exists": true,
+      "size": 3315,
+      "sha256": "e0af9547eac67b065f3f41ce08377c249e22ec354645e0d5815461e605b4ce04"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "exists": true,
+      "size": 3914,
+      "sha256": "62dd84bb2cedb30c17cd2d0664fd85ba29cf1362bbaf26500bf268f64d00dd97"
+    },
+    {
+      "path": "scripts/regression.mjs",
+      "exists": true,
+      "size": 1592,
+      "sha256": "ca51d20d36469f6590c18cc7c1af40a951774e7e30e41aac648e7486e3e0c8b6"
+    },
+    {
+      "path": "scripts/export-rules.mjs",
+      "exists": true,
+      "size": 784,
+      "sha256": "7095d4daeed2764d1361a3cda0e0a899052571346a993d21126aae8521a4d182"
+    },
+    {
+      "path": "scripts/canary.mjs",
+      "exists": true,
+      "size": 3575,
+      "sha256": "c79f236a96fc25161ab22e1707a315f835fa6877d0b3f645c18b6cd60f3c03a9"
+    },
+    {
+      "path": "scripts/e2e.mjs",
+      "exists": true,
+      "size": 5446,
+      "sha256": "1836fa04474b629e52b7af1facafc85b2867a67d5c04beec12a8077b19520c26"
+    },
+    {
+      "path": "scripts/release.mjs",
+      "exists": true,
+      "size": 1934,
+      "sha256": "6b58d7cb5af51c2f9909e2f9f30be7225ca1d1f71392baa568ecf1ed7c7b5fa3"
+    },
+    {
+      "path": "bench/lab/suites/index.json",
+      "exists": true,
+      "size": 185,
+      "sha256": "b93a926f048589593c17b455f2b730dcc87ba992126a02c2d7214b5767fb1f7f"
+    },
+    {
+      "path": "bench/lab/suites/suite-50.json",
+      "exists": true,
+      "size": 14226,
+      "sha256": "5716ee2daf909ac05820cf954d245ebacfd9c5743071c18cc2c240ce03c05764"
+    },
+    {
+      "path": "bench/lab/suites/suite-reverse-hard-50.json",
+      "exists": true,
+      "size": 17917,
+      "sha256": "78e5c365768eeee7375df154c859535b73815ed0991fb5d4a4b7fa2cf985ee6b"
+    }
+  ]
+}

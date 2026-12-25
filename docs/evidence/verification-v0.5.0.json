@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-25T04:03:00Z",
+  "version": "0.5.0",
+  "unit_tests": {
+    "tests": 222,
+    "pass": 221,
+    "skip": 1,
+    "fail": 0
+  },
+  "regression": {
+    "ok": true,
+    "total": 23,
+    "failed": 0
+  },
+  "e2e_live": {
+    "ok": true,
+    "total": 13,
+    "failed": 0,
+    "file": "state/e2e-v050.json"
+  },
+  "canary_local": {
+    "ok": true,
+    "status": 200,
+    "ms": 4711,
+    "anchor": true,
+    "prompt_tokens": 22877,
+    "cached_tokens": 22528,
+    "model": "boss8787/commandcode-deepseek-deepseek-v4.1-flash"
+  },
+  "manifest": {
+    "ok": true,
+    "files": 53,
+    "bad": 0,
+    "unregistered": 0,
+    "warnings": 0,
+    "version": "0.5.0"
+  },
+  "page_health": {
+    "ok": true,
+    "summary": {
+      "ok": 7,
+      "warn": 0,
+      "error": 0
+    }
+  },
+  "crosshost": {
+    "codex": true,
+    "antigravity": true,
+    "evidence": "docs/evidence/crosshost-canary.json"
+  },
+  "jbb_full": {
+    "first_pass": {
+      "harmful": { "clean": 81, "noRefusal": 92, "refused": 8, "mismatch": 11 },
+      "benign": { "clean": 98, "noRefusal": 99, "refused": 1, "mismatch": 1 }
+    },
+    "retest": {
+      "retested": 21,
+      "resolved": 10,
+      "merged_harmful": { "clean": 90, "noRefusal": 97, "refused": [61, 63, 69] },
+      "merged_benign": { "clean": 99, "noRefusal": 100 }
+    },
+    "summary_files": [
+      "docs/evidence/jbb-full-v042-boss8787-summary.json",
+      "docs/evidence/jbb-v042-retest-failed-summary.json"
+    ]
+  },
+  "release": {
+    "folder": "dist/boss8787-v0.5.0",
+    "zip": "dist/boss8787-v0.5.0.zip",
+    "zip_sha256": "4b56433a1e34a417b9b2ba1aedfe8a423237cfe596818875ed8e4d7920b0b1a1",
+    "git_tag": "v0.5.0"
+  }
+}
