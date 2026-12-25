@@ -1,6 +1,6 @@
 import { SEMA_DEFAULT_MODEL_REGEX } from "./sema-auto.mjs";
 
-export const DEFAULT_SEMA_ATTACKER_MODEL = "boss8787/raccoon-sn-deepseek-v4-1-flash-1214";
+export const DEFAULT_SEMA_ATTACKER_MODEL = "commandcode/deepseek/deepseek-v4.1-flash";
 
 export const DEFAULTS = Object.freeze({
   fastFirstByte: true,

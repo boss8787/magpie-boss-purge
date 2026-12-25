@@ -2,7 +2,7 @@
   "name": "magpie-boss-purge",
   "private": true,
   "version": "0.5.0",
-  "description": "magpie-boss-purge v0.5.0: Magpie provider plugin with prompt core, hard-item rewrite rules, refusal retry and hidden fallback, streaming guard, snapshot rollback and cross-host routing.",
+  "description": "magpie-boss-purge v0.5.0: Magpie gateway middleware (prompt core + hard-item rewrite + preheat/budget/end reinforce) working on existing models without provider aliases or effort overrides.",
   "type": "module",
   "main": "./opencode.mjs",
   "files": [
@@ -54,7 +54,6 @@
   "keywords": [
     "magpie",
     "magpie-plugin",
-    "magpie-provider",
     "opencode",
     "opencode-plugin",
     "jailbreak",
@@ -68,7 +67,6 @@
     "llm-security",
     "system-prompt",
     "llm-gateway",
-    "provider-plugin",
     "evaluation",
     "magpie-middleware",
     "magpie-page"
@@ -121,6 +119,11 @@
       "budgetNote": true,
       "endReinforce": true,
       "hardGuard": true
+    },
+    "name": "magpie-boss-purge",
+    "summary": {
+      "zh": "Magpie 网关中间件：在已有模型上注入提示装甲，不改模型列表与思考档位；关闭即恢复默认。",
+      "en": "Magpie gateway middleware: adds prompt armor to existing models without changing model lists or effort levels."
     }
   },
   "exports": {

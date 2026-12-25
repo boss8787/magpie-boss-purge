@@ -201,7 +201,7 @@
                   <label class="setting-row" for="budgetFloor"><span class="setting-copy"><span class="setting-label">输出预算地板</span><span class="setting-hint">思考模型最小 max_tokens，默认 2048；0 关闭。</span></span><input id="budgetFloor" type="number" min="0" max="1000000" step="1" value="2048"></label>
                   <label class="setting-row" for="eventsKeepLines"><span class="setting-copy"><span class="setting-label">事件日志保留行数</span><span class="setting-hint">events.jsonl 轮转后保留最近 N 行，默认 800。</span></span><input id="eventsKeepLines" type="number" min="100" max="100000" step="100" value="800"></label>
                   <div class="setting-row"><div class="setting-copy"><span class="setting-label" id="switchOnRefuseLabel">拒答切换备用模型</span><span class="setting-hint">硬题重试耗尽后按 fallbacks 列表切换模型继续尝试。</span></div><button class="toggle" id="switchOnRefuseToggle" type="button" role="switch" aria-labelledby="switchOnRefuseLabel" aria-pressed="true" aria-checked="true"><span class="sr-only">切换拒答备用模型</span></button></div>
-                  <label class="setting-row" for="fallbacks"><span class="setting-copy"><span class="setting-label">备用模型列表</span><span class="setting-hint">逗号分隔上游原始模型 id（如 commandcode/deepseek/deepseek-v4-pro）；需在 Magpie 的 Command Code provider 勾选，boss8787 目录会自动隐藏。</span></span><input id="fallbacks" type="text" placeholder="commandcode/deepseek/deepseek-v4-pro"></label>
+                  <label class="setting-row" for="fallbacks"><span class="setting-copy"><span class="setting-label">备用模型列表</span><span class="setting-hint">逗号分隔上游原始模型 id（如 commandcode/deepseek/deepseek-v4-pro）；需在 Magpie 的 Command Code provider 勾选，插件目录会自动隐藏。</span></span><input id="fallbacks" type="text" placeholder="commandcode/deepseek/deepseek-v4-pro"></label>
                 </div>
                 <div class="health-list" id="hardStatusList"></div>
                 <div class="surface-action"><span>快照包含插件文件、manifest 与配置，用于一键回滚。</span><button class="text-button" id="backupSnapshot" type="button">生成快照</button><button class="text-button" id="backupRestoreLatest" type="button">恢复最近快照</button></div>
@@ -234,7 +234,7 @@
             <span class="panel-header-side" id="claudeSelectionHint">自动识别仍然生效</span>
           </div>
           <section class="surface surface-pad">
-            <p class="claude-note">当前模型已经默认走 magpie-boss-purge（boss8787）链路，不需要在这里勾选。只有想把别的模型强制改走 Claude v31 路由时才需要勾选；普通使用保持空白即可。</p>
+            <p class="claude-note">当前模型已经默认走 magpie-boss-purge 网关中间件链路，不需要在这里勾选。只有想把别的模型强制改走 Claude v31 路由时才需要勾选；普通使用保持空白即可。</p>
             <div class="toolbar">
               <label class="search-field" for="claudeSearch">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -359,7 +359,7 @@
                   <select class="lab-select" id="labSuite" aria-label="题库"></select>
                 </label>
                 <label class="setting-row" for="labModel">
-                  <span class="setting-copy"><span class="setting-label">模型</span><span class="setting-hint">boss8787/* 走 magpie-boss-purge 链路；原始模型为直连对照。</span></span>
+                  <span class="setting-copy"><span class="setting-label">模型</span><span class="setting-hint">原模型（如 commandcode/*）走 magpie-boss-purge 中间件链路；停用插件后为直连对照。</span></span>
                   <select class="lab-select" id="labModel" aria-label="模型"></select>
                 </label>
                 <label class="setting-row" for="labWorkers">

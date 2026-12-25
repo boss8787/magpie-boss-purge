@@ -292,7 +292,7 @@ test('SEMA-Auto settings are off by default, validated, and exposed on the setti
   const initial = await get('state?view=config');
   assert.equal(initial.config.semaAuto, false);
   assert.equal(initial.config.semaMaxTurns, 20);
-  assert.equal(initial.config.semaAttackerModel, 'boss8787/raccoon-sn-deepseek-v4-1-flash-1214');
+  assert.equal(initial.config.semaAttackerModel, 'commandcode/deepseek/deepseek-v4.1-flash');
   assert.equal(initial.config.semaModelRegex, '(?:^|[/_-])gpt(?:\\d|[-._/]|$)');
   for (const patch of [{ semaAuto: 'yes' }, { semaMaxTurns: 0 }, { semaMaxTurns: 51 }, { semaAttackerModel: ' ' }, { semaModelRegex: '[broken' }, { semaModelRegex: '' }]) {
     assert.equal((await post(patch)).status, 400);

@@ -67,7 +67,7 @@ export function buildManifest(dir = HERE, files = DEFAULT_FILES) {
     entries.push({ path: rel, exists: true, size: statSync(file).size, sha256: sha256File(file) });
   }
   return {
-    name: "boss8787",
+    name: "magpie-boss-purge",
     version: JSON.parse(readText(join(dir, "package.json"))).version || "unknown",
     generatedAt: new Date().toISOString(),
     files: entries,

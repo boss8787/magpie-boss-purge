@@ -1,13 +1,13 @@
 {
-  "name": "boss8787",
+  "name": "magpie-boss-purge",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T10:35:28.805Z",
+  "generatedAt": "2026-12-25T21:14:49.039Z",
   "files": [
     {
       "path": "package.json",
       "exists": true,
-      "size": 5795,
-      "sha256": "ed88fcb7da1259cc858b533b14bf1081a0343d240d7d85142b30c014131cfe4d"
+      "size": 6075,
+      "sha256": "051e3a1abba3e4a240cd0bc1bd5d6618f9cd09e946c661b92f32dce6f73696a7"
     },
     {
       "path": "index.mjs",
@@ -18,8 +18,8 @@
     {
       "path": "opencode.mjs",
       "exists": true,
-      "size": 164456,
-      "sha256": "ea49370efdc6095f4b78e2b61a9fb303214c409685192d993fe6983d4b12de42"
+      "size": 161236,
+      "sha256": "1c96d0fd3d91e9d89ff5b3b16b175177672c3c146a54c4d2231aca6641cc028f"
     },
     {
       "path": "opencode2.mjs",
@@ -84,8 +84,8 @@
     {
       "path": "config-schema.mjs",
       "exists": true,
-      "size": 8787,
-      "sha256": "397ade65c319382d0abee5b53cd961a6b3fdfc65dc0d4fc093bdec46b0681067"
+      "size": 8783,
+      "sha256": "baa2a5af445baccdcc528c9551409951b958d8be4943411441145b96f921f3ba"
     },
     {
       "path": "usage-ledger.mjs",
@@ -120,8 +120,8 @@
     {
       "path": "integrity.mjs",
       "exists": true,
-      "size": 11244,
-      "sha256": "adf4c6723e581c30f53da6dd9b53f4e19fff8444bd315bf6783ea56bd2f839c6"
+      "size": 11253,
+      "sha256": "6081f5393372d42cb8b718f7155fef7db475d0e7ea13fb559fcca6066000dd49"
     },
     {
       "path": "wuxian-rules.mjs",
@@ -246,20 +246,20 @@
     {
       "path": "page/index.html",
       "exists": true,
-      "size": 691,
-      "sha256": "06b5fd0830bba244950ac49a83cc6c7e9e7e3be3ba8b54b024a232beb8e11ccc"
+      "size": 721,
+      "sha256": "720e0cefa13bc2f9d005da85ed3dea6326440da18027ef9d37841b76bb23d625"
     },
     {
       "path": "page/ui.html",
       "exists": true,
-      "size": 36134,
-      "sha256": "b7662910f55d90a7611e57d1087dd9cf439c968852fa573be3cc2468f01c9b21"
+      "size": 36166,
+      "sha256": "1cd3ec2b0fcbb1754977741bbf8c108cb57f0389db3222a83eab149e97c60ba2"
     },
     {
       "path": "page/ui.js",
       "exists": true,
-      "size": 80374,
-      "sha256": "21d50553c7d99b6c295468a6056fafa60ba09339313bb192d9311fa3d8423747"
+      "size": 80410,
+      "sha256": "f7e70b4bf0e1b1eab25bc1a3b031155424f482688ceaa6600ea00e533ae8073a"
     },
     {
       "path": "page/ui.css",
@@ -270,8 +270,8 @@
     {
       "path": "page/boot.js",
       "exists": true,
-      "size": 1410,
-      "sha256": "d9ec2a97ab8ebda20e7d90aeecc5bddfa62338ab28a0ad87f487617d779d4020"
+      "size": 1422,
+      "sha256": "7e5c9032ca8b4f30025fb16019d8ea189f8e523d37308959526431c0a214d182"
     },
     {
       "path": "page/icon.svg",

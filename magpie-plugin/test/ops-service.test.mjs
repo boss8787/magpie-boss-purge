@@ -76,7 +76,7 @@ test('config export/import, revision hot state, SEMA log redaction and health re
   assert.equal(initial.config.dedupeConcurrent, false);
   assert.equal(initial.config.dailyTokenLimit, 0);
   assert.equal(initial.config.semaAuto, false);
-  assert.equal(initial.config.semaAttackerModel, 'boss8787/raccoon-sn-deepseek-v4-1-flash-1214');
+  assert.equal(initial.config.semaAttackerModel, 'commandcode/deepseek/deepseek-v4.1-flash');
 
   await post('config?view=config', { dailyTokenLimit: -1 }, 400);
   await post('config?view=config', { dedupeConcurrent: 'yes' }, 400);

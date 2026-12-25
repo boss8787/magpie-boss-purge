@@ -14,7 +14,7 @@ import {
 import { SEMA_DEFAULT_MODEL_REGEX } from "../sema-auto.mjs";
 
 test("defaults and exported constants", () => {
-  assert.equal(DEFAULT_SEMA_ATTACKER_MODEL, "boss8787/raccoon-sn-deepseek-v4-1-flash-1214");
+  assert.equal(DEFAULT_SEMA_ATTACKER_MODEL, "commandcode/deepseek/deepseek-v4.1-flash");
   assert.deepEqual(DEFAULTS, {
     fastFirstByte: true,
     showReasoning: false,

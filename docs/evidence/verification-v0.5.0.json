@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T10:35:39.655Z",
+  "at": "2026-12-25T21:14:26.801Z",
   "version": "0.5.0",
   "unit_tests": {
     "tests": 242,
@@ -129,7 +129,7 @@
   "release": {
     "folder": "dist/magpie-boss-purge-v0.5.0",
     "zip": "dist/magpie-boss-purge-v0.5.0.zip",
-    "zip_sha256": "2026eb572e7e8aa30bb432dfc4de94ffa13af1db550080c362641440902a3bbd",
+    "zip_sha256": "1330366c3feb3e2db59819132f6076d27d98b06b4808dbac9b8103edcd7d9440",
     "git_tag": "v0.5.0"
   },
   "middleware_mode": {
@@ -137,5 +137,17 @@
     "provider_hooks_default": "off",
     "effort_pin_default": "",
     "unit_tests_added": 5
+  },
+  "unified_plugin_name": {
+    "packageName": "magpie-boss-purge",
+    "magpieName": "magpie-boss-purge",
+    "pageTitle": "magpie-boss-purge",
+    "manifestName": "magpie-boss-purge",
+    "providerDisplayName": "magpie-boss-purge"
+  },
+  "page_service": {
+    "port": 3438,
+    "option": "servicePort",
+    "note": "page service is declared explicitly in package.json magpie.page.service; see long-standing Magpie banner text"
   }
 }

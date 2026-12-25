@@ -2421,7 +2421,7 @@ export default async function ArmorPlugin(_input, options = {}) {
       );
       config.provider[providerId] = {
         ...(config.provider[providerId] ?? {}),
-        name: "boss8787",
+        name: "magpie-boss-purge",
         npm: "@ai-sdk/openai-compatible",
         api: configuredURL.href.replace(/\/$/, ""),
         models,

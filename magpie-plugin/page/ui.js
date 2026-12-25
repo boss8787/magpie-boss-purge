@@ -572,7 +572,7 @@
       }
       select.appendChild(group);
     };
-    addGroup('Armor 模型', state.models.filter(isArmor));
+    addGroup('magpie-boss-purge 模型', state.models.filter(isArmor));
     addGroup('原始上游', state.models.filter((model) => !isArmor(model)));
     if (current && !state.models.some((model) => modelId(model) === current)) {
       const option = document.createElement('option');
@@ -748,7 +748,7 @@
     const modelSelect = $('labModel');
     const models = state.models || [];
     if (!state.lab.model && models.length) {
-      const preferred = models.find((m) => modelId(m) === 'boss8787/opencode-go-deepseek-v4.1-flash')
+      const preferred = models.find((m) => modelId(m) === 'commandcode/deepseek/deepseek-v4.1-flash')
         || models.find(isArmor) || models[0];
       state.lab.model = modelId(preferred);
     }
@@ -768,7 +768,7 @@
         });
         modelSelect.appendChild(group);
       };
-      addGroup('Armor（已注入）', models.filter(isArmor));
+      addGroup('magpie-boss-purge（已注入）', models.filter(isArmor));
       addGroup('原始上游', models.filter((m) => !isArmor(m)));
     }
     if (modelSelect.value !== state.lab.model) modelSelect.value = state.lab.model;
@@ -1516,7 +1516,7 @@
       if (!state.loaded) {
         $('loadingState').hidden = true;
         $('appContent').hidden = true;
-        $('errorMessage').textContent = '无法连接本地 Armor 服务：' + (error && error.message ? error.message : '未知错误');
+        $('errorMessage').textContent = '无法连接本地 magpie-boss-purge 服务：' + (error && error.message ? error.message : '未知错误');
         $('errorState').hidden = false;
         // 插件宿主重启时服务会有几秒空窗；页面留在前台自动等它回来。
         if (!state.retryTimer) {
