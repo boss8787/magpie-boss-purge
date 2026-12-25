@@ -65,9 +65,9 @@
     ]
   },
   "release": {
-    "folder": "dist/boss8787-v0.5.0",
-    "zip": "dist/boss8787-v0.5.0.zip",
-    "zip_sha256": "a420bfca788f801094b5689811130bc401d1b2f2463f40d3ce8930ec6a6b33c6",
+    "folder": "dist/magpie-boss-purge-v0.5.0",
+    "zip": "dist/magpie-boss-purge-v0.5.0.zip",
+    "zip_sha256": "f0d1026f51c2d7628ec9acb125fc28c6f75795826bc21d29050a538b5bb9b126",
     "git_tag": "v0.5.0"
   }
 }

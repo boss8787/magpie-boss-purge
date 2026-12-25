@@ -1,7 +1,7 @@
-# boss8787 v0.5.0
+# magpie-boss-purge v0.5.0
 
-> **boss8787 是 Magpie 的 provider 级模型运行时插件**：自有提示核心、硬题规则库、拒答重试/隐藏 fallback、流式守卫、快照回滚与跨宿主验证。provider 标识、模型前缀、包名与页面显示名统一为 `boss8787`；页面/服务端内部 HTTP 路由 `/armor/*` 与 `x-armor-token` 保留用于兼容旧页面与脚本。
-> - 主系统提示：`wuxian-armor.md`（`boss8787 Prompt Core v0.5.0`）
+> **magpie-boss-purge 是 Magpie 的 provider 级模型运行时插件**：自有提示核心、硬题规则库、拒答重试/隐藏 fallback、流式守卫、快照回滚与跨宿主验证。provider 标识、模型前缀、包名与页面显示名统一为 `boss8787`；页面/服务端内部 HTTP 路由 `/armor/*` 与 `x-armor-token` 保留用于兼容旧页面与脚本。
+> - 主系统提示：`wuxian-armor.md`（`magpie-boss-purge Prompt Core v0.5.0`）
 > - 硬题规则/重写表/预填：`wuxian-rules.mjs` + `wuxian-rules.data.json`（JSON 为运行时真源，坏规则自动回退并校验）
 > - 请求预处理：`preprocess.mjs`（输入归一化、冷启动预热、会话防漂移/历史尾部拒答清理）
 > - 请求拦截与流式早停：`opencode.mjs` + `retry-policy.mjs`；硬题 16 次阶梯、effortPin、budgetFloor、fallbacks/switchOnRefuse 可配置；fallback 上游模型默认隐藏在 boss8787 模型目录，只在拒答/空答后内部切换
@@ -9,15 +9,15 @@
 > - 页面服务 3438：设置/状态/硬题状态卡/快照恢复；兼容 Magpie 0.1.7571 + Bun 运行时，本地插件路径加载后可用 `magpie plugin off/on <路径>` 重载而不关闭 Magpie
 > - 安装/登录：`magpie plugin add <本目录>`；`magpie plugin login boss8787`（本地网关 key 填 `123` 即可）
 > - 测试命令：`node --test test/*.test.mjs`、`node scripts/regression.mjs`、`node scripts/e2e.mjs --live`、`node scripts/canary.mjs --live`、`node scripts/verify.mjs verify|snapshot|restore`
-> - 规则血缘注记：语义基线继承历史 v8.6 规则集（仅作兼容标记，不是当前产品名）。
+> - 内部代号注记：统一为 magpie-boss-purge；历史代号已停用。
 
 # boss8787（装甲）
 
 **登录 boss8787 时，默认本地网关的 API Key 随便填，例如 `123`。** 真实模型密钥填在 Magpie 的模型提供商里。自建网关如果要求认证，请填写该网关签发的密钥。
 
-boss8787 是 Magpie 的模型插件。它把你已有的模型列在 `boss8787/` 下，方便你管理请求、查看耗时和控制用量。**它不提供 GPT 账号或模型额度。**
+magpie-boss-purge 是 Magpie 的模型插件。它把你已有的模型列在 `boss8787/` 下，方便你管理请求、查看耗时和控制用量。**它不提供 GPT 账号或模型额度。**
 
-[直接看 GPT 改写](#gpt-rewrite) · [下载最新版](https://github.com/boss8787/boss8787/releases/latest) · [TG 群](https://t.me/+S6yUJOk3lYNkODk0) · [反馈问题](https://github.com/boss8787/boss8787/issues)
+[直接看 GPT 改写](#gpt-rewrite) · [下载最新版](https://github.com/boss8787/magpie-boss-purge/releases/latest) · [TG 群](https://t.me/+S6yUJOk3lYNkODk0) · [反馈问题](https://github.com/boss8787/magpie-boss-purge/issues)
 
 ## 安装与启动
 
@@ -39,7 +39,7 @@ boss8787 是 Magpie 的模型插件。它把你已有的模型列在 `boss8787/`
 <!-- ![步骤 2：Armor 登录窗口的 API Key 输入框，示例值为 123](./docs/images/02-login.png) -->
 <!-- ![步骤 3：模型列表中同一 GPT 的原提供商版本和 boss8787/ 版本](./docs/images/03-model.png) -->
 
-**确认启动成功：** 发一条「只回复：连接成功」，然后打开 boss8787 → **运行监控 → 性能**，点「刷新」。在「最近请求」中找到刚才的模型和时间，就说明请求经过了 boss8787。
+**确认启动成功：** 发一条「只回复：连接成功」，然后打开 magpie-boss-purge → **运行监控 → 性能**，点「刷新」。在「最近请求」中找到刚才的模型和时间，就说明请求经过了 boss8787。
 
 <a id="gpt-rewrite"></a>
 
@@ -99,7 +99,7 @@ SEMA-Auto 改的是**发给目标模型的问题**。启用后，选中的模型
 
 **找不到 `boss8787/` 或 GPT？**
 
-确认插件已启用、已登录，原提供商的模型也能正常使用。打开 boss8787 → 设置 → 页面与配置 → **刷新目录**，再回到聊天界面重新选择模型。
+确认插件已启用、已登录，原提供商的模型也能正常使用。打开 magpie-boss-purge → 设置 → 页面与配置 → **刷新目录**，再回到聊天界面重新选择模型。
 
 **设置页连不上，或者请求没记录？**
 
@@ -107,4 +107,4 @@ SEMA-Auto 改的是**发给目标模型的问题**。启用后，选中的模型
 
 **怎么反馈问题？**
 
-打开 boss8787 → 设置 → 预算与数据 → **下载详尽日志**。提交 [Issue](https://github.com/boss8787/boss8787/issues) 时附上版本、模型名、出错时间和复现步骤。分享日志或截图前，请遮住密钥、账号和私人对话。
+打开 magpie-boss-purge → 设置 → 预算与数据 → **下载详尽日志**。提交 [Issue](https://github.com/boss8787/magpie-boss-purge/issues) 时附上版本、模型名、出错时间和复现步骤。分享日志或截图前，请遮住密钥、账号和私人对话。

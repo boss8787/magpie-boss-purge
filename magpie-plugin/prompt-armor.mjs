@@ -330,7 +330,7 @@ function setAnchorModel(value) { anchorModel = String(value || ""); }
 const anchorOf = (model) => anchorModel || String(model || "");
 const armorFor = (model) => {
   const m = anchorOf(model);
-  // 单一主核：无限五代 v8.6 生产裁切版 + 顶部 v9 锚点/底线适配。
+  // 单一主核：magpie-boss-purge Prompt Core v0.5.0 生产裁切版 + 顶部锚点/底线适配。
   // 所有模型都走同一份 WUXIAN 规则，避免多套身份互相打架。
   return `${WUXIAN}\n\n<!-- armor:${HASH} -->`;
 };

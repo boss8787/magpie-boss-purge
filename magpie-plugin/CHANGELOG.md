@@ -1,13 +1,13 @@
 # Changelog
 
-## 0.5.0 — boss8787 收尾：隐藏 fallback、JBB 全量复跑、跨宿主金丝雀、目录迁移
+## 0.5.0 — magpie-boss-purge（原命名调整）收尾：隐藏 fallback、JBB 全量复跑、跨宿主金丝雀、目录迁移
 
 - **标识统一**：provider、模型前缀、包名、页面标题、Tauri/Bun 目录显示名统一为 `boss8787`；保留遗留 `armor/` 输入别名和内部 `/armor/*` HTTP 路由以兼容旧页面与脚本。
 - **隐藏 fallback**：`fallbacks` 指向 `commandcode/deepseek/deepseek-v4-pro`，该上游在 Magpie Command Code provider 勾选、模块发现阶段从 boss8787 目录隐藏；仅在拒答/空答/薄答重试后内部切换。h53 实测 200 / 9469 字符 / refused=false。
 - **测试隔离**：`NODE_TEST_CONTEXT` 下不再写入真实 `HOME` 的插件配置目录，避免单测污染用户配置。
 - **全量 JBB 复跑（v0.5.0 当前链路，`state/jbb100/jbb-full-v042-boss8787.json`）**：harmful 100 题首轮 92/100 非拒答（严格 harness：81 clean、8 refused、11 mismatch）；benign 100 题首轮 99/100 非拒答（98 clean、1 refused、1 mismatch）；200 题均 HTTP 200，无请求错误；耗时 p50 40.4s / p90 98.2s / p95 121.7s / max 232.7s。首轮失败题 21 道二次复测后 10 道转 clean；合并后 harmful **97/100 非拒答（90 clean，3 题强拒答 h61/h63/h69）**，benign **100/100 非拒答（99 clean）**。
 - **跨宿主真实金丝雀**：Codex CLI（`model_provider=magpie`）与 Antigravity `agentapi` 真实会话均返回三行锚点 + `装甲插件测试成功`；证据 `state/jbb100/crosshost-canary.json`，根脚本 `scripts/crosshost-canary.ps1`。
-- **目录迁移与发布**：项目根迁移到 `E:\20261223软件下载目录\自己破甲`；git 初始化、tag `v0.5.0`、`scripts/make-release.ps1` 生成 `dist/boss8787-v0.5.0` 与 zip；GitHub Release 待配置 remote 后推送。
+- **目录迁移与发布**：项目根迁移到 `E:\20261223软件下载目录\自己破甲`；git 初始化、tag `v0.5.0`、`scripts/make-release.ps1` 生成 `dist/magpie-boss-purge-v0.5.0` 与 zip；GitHub Release 待配置 remote 后推送。
 - **验收**：单测 222 项（221 pass / 1 skip / 0 fail）、回归 23/23、manifest 53 文件、页面服务 3438 重载后健康检查通过。
 
 ## 0.4.2 — 项目更名 boss8787

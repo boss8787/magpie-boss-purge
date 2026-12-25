@@ -16,7 +16,8 @@
     "crosshostCanary": "scripts/crosshost-canary.ps1",
     "release": "scripts/make-release.ps1"
   },
-  "updatedAt": "2026-12-25T04:22:46.600Z",
-  "projectName": "boss8787",
-  "systemDoc": "BOSS8787-SYSTEM.md"
+  "updatedAt": "2026-12-25T06:05:12.267Z",
+  "projectName": "magpie-boss-purge",
+  "systemDoc": "MAGPIE-BOSS-PURGE-SYSTEM.md",
+  "userGuide": "USER-GUIDE.md"
 }

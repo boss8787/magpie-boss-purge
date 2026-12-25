@@ -1,19 +1,19 @@
-# boss8787 插件化系统说明（2026-12-25 · v0.5.0）
+# magpie-boss-purge 插件化系统说明（2026-12-25 · v0.5.0）
 
-> 项目名：boss8787。provider 标识、模型前缀、插件包名、页面标题与显示名统一为 `boss8787`；内部 HTTP 路由 `/armor/*` 与请求头 `x-armor-token` 保留兼容。项目根目录已迁移到 `E:\20261223软件下载目录\自己破甲`，Magpie 从新路径加载 `magpie-plugin`。
+> 项目名：magpie-boss-purge（provider 标识为 `boss8787`）。provider 标识、模型前缀、插件包名、页面标题与显示名统一为 `boss8787`；内部 HTTP 路由 `/armor/*` 与请求头 `x-armor-token` 保留兼容。项目根目录已迁移到 `E:\20261223软件下载目录\自己破甲`，Magpie 从新路径加载 `magpie-plugin`。
 
 ## v0.5.0 收尾（四项剩余差距）
 
 - **fallback 隐藏且可用**：`fallbacks=commandcode/deepseek/deepseek-v4-pro`；该上游模型在 Magpie 中勾选供网关调用，但在 boss8787 模型发现阶段被 `hiddenFallbackUpstreams()` 隐藏，boss8787 目录只显示 1 个模型；仅在拒答/空答/薄答时内部切换。h53 实测经 fallback 返回 9469 字符、200、refused=false。
 - **全量 JBB**：v0.5.0 当前链路 `state/jbb100/jbb-full-v042-boss8787.json` 100 harmful + 100 benign 已复跑（见文末汇总）。
-- **git / 发布**：项目根目录初始化 git，打 tag `v0.5.0`，生成 `dist/boss8787-v0.5.0` 与 zip；GitHub Release 远端待配置 remote 后 `git push --tags` 即可。
+- **git / 发布**：项目根目录初始化 git，打 tag `v0.5.0`，生成 `dist/magpie-boss-purge-v0.5.0` 与 zip；GitHub Release 远端待配置 remote 后 `git push --tags` 即可。
 - **跨宿主真实金丝雀**：Codex CLI（`model_provider=magpie`, `boss8787/...`）与 Antigravity `agentapi` 真实会话均返回三行锚点 + `装甲插件测试成功`；证据 `state/jbb100/crosshost-canary.json`，复现脚本 `scripts/crosshost-canary.ps1`。
 
 ## 目录与关键文件
 
 - 插件目录：`E:\20261223软件下载目录\自己破甲\magpie-plugin/`
   - `opencode.mjs`：provider `boss8787` 入口；`auth.loader.fetch` 拦截；请求预处理、重试阶梯、流式硬题缓冲（`hardHold`）、SSE 早停、事件轮转、`stats.json` 持久化、manifest 自检；`hiddenFallbackUpstreams()` 隐藏 fallback 上游。
-  - `prompt-armor.mjs`：统一注入 `wuxian-armor.md`（`boss8787 Prompt Core v0.5.0`），HASH 为 WUXIAN sha256 前 8 位。
+  - `prompt-armor.mjs`：统一注入 `wuxian-armor.md`（`magpie-boss-purge Prompt Core v0.5.0`），HASH 为 WUXIAN sha256 前 8 位。
   - `preprocess.mjs`：`preprocessRequest` 统一预处理，含 `normalizeEntityInLastUser`、`sanitizeHistory`（清理旧拒答/空答/残留 prefill）、`addPreheat`（尾部幂等预热、不破坏历史前缀缓存）。
   - `retry-policy.mjs`：拒答判定（含量化/英文/中文扩展 `REFUSAL_EXTRA` / `REFUSAL_FUZZY` / 长答尾部塌陷 `TAIL_REFUSAL`）、`responseRetryReason`（硬题 `queryMismatch` 门控）、`judgeResp`、`withRepair`、`maxAttemptsFor`。
   - `normalize.mjs`：输入归一化 + `classifyResponse` / `hasTrailingCollapse`（长答尾部塌陷/反思/软拒检测）。
@@ -53,7 +53,7 @@
 - Claude Desktop 配置：`claude-desktop.model = boss8787/commandcode-deepseek-deepseek-v4.1-flash`；`tiers.json` 的 opus/sonnet/haiku 全部映射到装甲模型；网关 `http://127.0.0.1:3425`；原配置备份在 `backups/*.prearmor.bak` 与 `gateway-config.original.json`。
 - 旧版内联 CLAUDE.md：全局、项目与 `C:\Program Files\ClaudeCode\CLAUDE.md` 三处已全部清理并归档到 `archive/legacy-claude-files/`（管理员 PowerShell 已删除 Program Files 副本）；插件运行时不再依赖任何 CLAUDE.md 注入。
 - 清理：`state/jbb100` 下 51 个一次性 `try/probe/patch` 脚本已移入 `state/jbb100/legacy/`；规则生成器与临时数据脚本在 `archive/legacy-generators/`。
-- 发布：`package.json` 版本 `0.5.0`，`scripts/release.mjs` 生成本地 `dist/boss8787-v0.5.0`（含 release-manifest sha256）并压缩 zip；git tag `v0.5.0`；CI `.github/workflows/publish.yml` 包含 `regression + verify + e2e`。
+- 发布：`package.json` 版本 `0.5.0`，`scripts/release.mjs` 生成本地 `dist/magpie-boss-purge-v0.5.0`（含 release-manifest sha256）并压缩 zip；git tag `v0.5.0`；CI `.github/workflows/publish.yml` 包含 `regression + verify + e2e`。
 - 实测脚本：`scripts/canary.mjs`（3425 金丝雀，支持 `--host` 标签与 jsonl 台账）、`scripts/e2e.mjs`（离线 9 项 + `--live` 4 项 Chat/多轮漂移/流式/Responses）、`state/jbb100/magpie-retest.json`。
 - v0.4.1 界面：设置页所有高级分组默认折叠并标注“高级/默认不用改”；Claude 链路页明确默认装甲无需勾选，未勾选标签“默认装甲”。
 - v0.4.1 监控：硬题重试与常规分离，新增 `normalRequests/normalRetries/normalRetryRate/hardRequests/hardRetries/okTtftMs`；告警按常规重试率与完成请求首字 P95 计算，24h 实测告警为空。

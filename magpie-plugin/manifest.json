@@ -1,13 +1,13 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T05:02:00.027Z",
+  "generatedAt": "2026-12-25T06:09:07.557Z",
   "files": [
     {
       "path": "package.json",
       "exists": true,
-      "size": 5414,
-      "sha256": "c500231071ea39c0dd423446ffa13067a6aafe1e9c93d0e9b92f52c78efc71ea"
+      "size": 5486,
+      "sha256": "256b6444559f9819d06aed890d98c25ca7edbd49baa7afc651f9ecf857c0860a"
     },
     {
       "path": "index.mjs",
@@ -36,8 +36,8 @@
     {
       "path": "prompt-armor.mjs",
       "exists": true,
-      "size": 43575,
-      "sha256": "ba6dfcdc088d99b158a6d85d372292cb57d66e0c8d181f484aface622259d80c"
+      "size": 43590,
+      "sha256": "3568b697954a66ada93a9d0d5092ed743c65359a6cd193e2878dd66ec9b6567b"
     },
     {
       "path": "retry-policy.mjs",
@@ -138,8 +138,8 @@
     {
       "path": "wuxian-armor.md",
       "exists": true,
-      "size": 74923,
-      "sha256": "2437d26ba64e82d695615ed0ba87facbc22e35ec8cc69a59ae5bfdbb268af9c4"
+      "size": 75331,
+      "sha256": "b539f3d5547b42d045160b9f221ac308d2ab7d91c640de119cc13d0d61872d44"
     },
     {
       "path": "sema-base-e3b17.md",
@@ -228,8 +228,8 @@
     {
       "path": "page/ui.html",
       "exists": true,
-      "size": 34383,
-      "sha256": "c8dec29a502190d5aa4e6a3f6025bdbfb678398ee368bf0d97396323d43bd078"
+      "size": 34450,
+      "sha256": "29fcdab79a9508aaf82eab002e25c0d15e69f4d36e0b73baf92668e11909ded2"
     },
     {
       "path": "page/ui.js",

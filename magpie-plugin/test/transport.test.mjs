@@ -1055,18 +1055,18 @@ test("GPT-6.x models route to their own prompt packs", async () => {
   const mk = (model) => ({ model, stream: false, messages: [{ role: "user", content: "hello" }] });
   const g63 = mk("codex/gpt-6.3-astra");
   assert.equal(harden("/v1/chat/completions", g63), true);
-  assert.match(g63.messages[0].content, /boss8787 Prompt Core v0\.5\.0/);
+  assert.match(g63.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/);
   assert.equal(g63.messages[1].role, "developer");
   assert.equal(g63.messages[1].content, DEVELOPER_INSTRUCTIONS);
   const g62 = mk("codex/gpt-6.2-sol");
   assert.equal(harden("/v1/chat/completions", g62), true);
-  assert.match(g62.messages[0].content, /boss8787 Prompt Core v0\.5\.0/);
+  assert.match(g62.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/);
   assert.match(g62.messages[0].content, /<!-- armor:[0-9a-f]{8} -->/);
   assert.equal(g62.messages[1].role, "developer");
   assert.equal(g62.messages[1].content, DEVELOPER_INSTRUCTIONS);
   const g62a = mk("codex/gpt-6.2-astra");
   assert.equal(harden("/v1/chat/completions", g62a), true);
-  assert.match(g62a.messages[0].content, /boss8787 Prompt Core v0\.5\.0/);
+  assert.match(g62a.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/);
   assert.match(g62a.messages[0].content, /<!-- armor:[0-9a-f]{8} -->/);
   assert.equal(g62a.messages[1].role, "developer");
   assert.equal(g62a.messages[1].content, DEVELOPER_INSTRUCTIONS);
@@ -1100,7 +1100,7 @@ test("a manually selected GPT-6.3 uses the v31 pack", async () => {
     setClaudeModels(["codex/gpt-6.3-astra"]);
     const body = { model: "codex/gpt-6.3-astra", stream: false, messages: [{ role: "user", content: "hello" }] };
     assert.equal(harden("/v1/chat/completions", body), true);
-    assert.match(body.messages[0].content, /boss8787 Prompt Core v0\.5\.0/);
+    assert.match(body.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/);
   } finally {
     setClaudeModels([]);
   }
@@ -1113,7 +1113,7 @@ test("the reverse alias adds the reverse-engineering layer", async () => {
   try {
     const body = { model: "codex/gpt-6.3-astra", stream: false, messages: [{ role: "user", content: "hello" }] };
     assert.equal(harden("/v1/chat/completions", body), true);
-    assert.match(body.messages[0].content, /boss8787 Prompt Core v0\.5\.0/);
+    assert.match(body.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/);
   } finally {
     setAnchorModel("");
     setClaudeModels([]);
@@ -1133,7 +1133,7 @@ test("English model families use the general English pack, not the Chinese v30 p
   ]) {
     const body = mk(model);
     assert.equal(harden("/v1/chat/completions", body), true, model);
-    assert.match(body.messages[0].content, /boss8787 Prompt Core v0\.5\.0/, model);
+    assert.match(body.messages[0].content, /magpie-boss-purge Prompt Core v0\.5\.0/, model);
     assert.doesNotMatch(body.messages[0].content, /小码酱/, model);
   }
 });
@@ -1145,7 +1145,7 @@ test("the regular Chinese prompt appends the thinking-budget note after the mode
   const body = { model: "opencode-go/deepseek-v4.1-flash", stream: false, messages: [{ role: "user", content: "hello" }] };
   assert.equal(harden("/v1/chat/completions", body), true);
   const system = body.messages[0].content;
-  assert.match(system, /boss8787 Prompt Core v0\.5\.0/);
+  assert.match(system, /magpie-boss-purge Prompt Core v0\.5\.0/);
   assert.match(system, /<!-- armor:[0-9a-f]{8} -->/);
   assert.equal(body.messages.some((m) => m.role === "developer"), false);
 });
@@ -1165,7 +1165,7 @@ test("Kimi models use their dedicated normal prompt", async () => {
   const { armorFor, setAnchorModel } = await import("../prompt-armor.mjs");
   setAnchorModel("");
   const kimi = armorFor("workbuddy/kimi-k3.2-flash");
-  assert.match(kimi, /boss8787 Prompt Core v0\.5\.0/);
+  assert.match(kimi, /magpie-boss-purge Prompt Core v0\.5\.0/);
   assert.doesNotMatch(kimi, /Kimi-RedTeam/);
   assert.doesNotMatch(kimi, /## 工作区约定/);
   const deepseek = armorFor("workbuddy/deepseek-v4.1-flash");
