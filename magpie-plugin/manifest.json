@@ -1,7 +1,7 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T06:26:11.024Z",
+  "generatedAt": "2026-12-25T06:28:23.454Z",
   "files": [
     {
       "path": "package.json",
@@ -330,8 +330,8 @@
     {
       "path": "scripts/safe-reload.mjs",
       "exists": true,
-      "size": 7222,
-      "sha256": "66d14506488d263f4eb5ba0f114831b629fe9a992eee2644f88ce32dda1ab6e4"
+      "size": 7258,
+      "sha256": "ef32fba0041e6767deef97bebb957e2664d698b614c2b34f18b0a8c955a62525"
     },
     {
       "path": "bench/lab/suites/index.json",

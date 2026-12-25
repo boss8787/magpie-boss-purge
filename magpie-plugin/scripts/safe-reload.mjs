@@ -54,7 +54,8 @@ function readToken() {
 }
 
 function runMagpie(args) {
-  const result = spawnSync(MAGPIE, args, { shell: true, encoding: "utf8", timeout: 60000 });
+  const cmd = `${MAGPIE} ${args.join(" ")}`;
+  const result = spawnSync(cmd, { shell: true, encoding: "utf8", timeout: 60000 });
   return {
     ok: !result.error && result.status === 0,
     status: result.status,
