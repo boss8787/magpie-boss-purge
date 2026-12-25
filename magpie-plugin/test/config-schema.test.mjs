@@ -36,6 +36,9 @@ test("defaults and exported constants", () => {
     hardHoldChars: 6000,
     preheat: true,
     sessionDriftGuard: true,
+    budgetNote: true,
+    endReinforce: true,
+    refusalMemory: true,
     effortPin: "low",
     budgetFloor: 2048,
     eventsMaxBytes: 1048576,
@@ -47,8 +50,8 @@ test("defaults and exported constants", () => {
   });
   assert.equal(Object.isFrozen(DEFAULTS), true);
   assert.deepEqual([...CONFIG_KEYS].sort(), [...Object.keys(DEFAULTS)].sort());
-  assert.equal(CONFIG_KEYS.length, 28);
-  assert.equal(BOOL_KEYS.length, 14);
+  assert.equal(CONFIG_KEYS.length, 31);
+  assert.equal(BOOL_KEYS.length, 17);
   assert.deepEqual([...PAGE_CHOICES.pageCatalogTtl], [0, 15, 60, 300]);
   assert.deepEqual([...PAGE_CHOICES.logRetentionDays], [0, 1, 7, 30]);
 });

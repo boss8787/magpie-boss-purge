@@ -1,7 +1,7 @@
 {
   "name": "boss8787",
   "version": "0.5.0",
-  "generatedAt": "2026-12-25T06:09:07.557Z",
+  "generatedAt": "2026-12-25T06:26:11.024Z",
   "files": [
     {
       "path": "package.json",
@@ -18,8 +18,8 @@
     {
       "path": "opencode.mjs",
       "exists": true,
-      "size": 159064,
-      "sha256": "be8ac61731b41394e486fedfc62db8d71d26ac8622e5d9997700b384cb56232f"
+      "size": 160717,
+      "sha256": "846facdc5f8a8d08c96649823f42603eb051568dbfc0d80d9bcc72a93fdc7754"
     },
     {
       "path": "opencode2.mjs",
@@ -54,8 +54,8 @@
     {
       "path": "preprocess.mjs",
       "exists": true,
-      "size": 6438,
-      "sha256": "1d64e3e0d463530aa4b386b1b36931d976c7804dd6238e86a343ca21f14350cd"
+      "size": 9810,
+      "sha256": "cf4c88cb4d38fb9362ccab6790be3c3d6c6b77d6671cbfd213d6b3dfe6cdefa5"
     },
     {
       "path": "privacy.mjs",
@@ -84,8 +84,8 @@
     {
       "path": "config-schema.mjs",
       "exists": true,
-      "size": 8483,
-      "sha256": "5d0e9f042a6b6d43789056ccd6c3c8aaf8f5f48a5a3773490241c14ade90ac85"
+      "size": 8654,
+      "sha256": "ec8b433f73b6da9a2401220ea6b8dae56f01889d9d87c3280a8cc0f7c6d8fb14"
     },
     {
       "path": "usage-ledger.mjs",
@@ -114,26 +114,38 @@
     {
       "path": "service.mjs",
       "exists": true,
-      "size": 68314,
-      "sha256": "5d577940330653418b4ae12967464cb24f951c095cce5bda6fd09fd58562ce71"
+      "size": 68521,
+      "sha256": "715a703611290c0ae4e188fee4b20e4f0f9bbf5dcbc7f7817664881c18bb79a1"
     },
     {
       "path": "integrity.mjs",
       "exists": true,
-      "size": 10787,
-      "sha256": "3c2ef93aa6a7621d2c2e746bbe65f0d334b1a3554b2855303fcebbede50636e7"
+      "size": 10905,
+      "sha256": "aa74c0c01e68357a6fba86deff7acdf546a6d44e18f681cda3da90b5b9c11b13"
     },
     {
       "path": "wuxian-rules.mjs",
       "exists": true,
-      "size": 59413,
-      "sha256": "a8d350c1a89fde8f7d8a1467ac70af1319c370a5b1ac050f5613e1432811f2a8"
+      "size": 59603,
+      "sha256": "ba446ae984a5ca5e0cf0118c3dcdd2384c9c0f587e12275f13a93f06e83b41f4"
     },
     {
       "path": "wuxian-rules.data.json",
       "exists": true,
       "size": 23329,
       "sha256": "e6b6ef0ff8ac5eade743acab17567856b745049dd39fed4f353834470916aa50"
+    },
+    {
+      "path": "refusal-memory.mjs",
+      "exists": true,
+      "size": 4782,
+      "sha256": "e0becbeab4dc41d8c0f9010ec12f119c8cae536835c62d22fa15ee45d0f8dde6"
+    },
+    {
+      "path": "rules-slots.mjs",
+      "exists": true,
+      "size": 5602,
+      "sha256": "5a3127ce11129520c39a10fd10b76fe7f9b7f9b368ebba595ca40b2a0cf75066"
     },
     {
       "path": "wuxian-armor.md",
@@ -228,14 +240,14 @@
     {
       "path": "page/ui.html",
       "exists": true,
-      "size": 34450,
-      "sha256": "29fcdab79a9508aaf82eab002e25c0d15e69f4d36e0b73baf92668e11909ded2"
+      "size": 36075,
+      "sha256": "3e1e44a4a4fc4e488e78e75f83e25fe5a82fb2b18ab1676621c948245a2cef6f"
     },
     {
       "path": "page/ui.js",
       "exists": true,
-      "size": 79768,
-      "sha256": "b0ac0b1c9439a65a5562218032c60447a0ad299387aee429b9d21cd9f6ab9773"
+      "size": 80377,
+      "sha256": "c34f15f4919a3470a258eb775499842000f5e3ca4bbe658059d034a8cc23c1b6"
     },
     {
       "path": "page/ui.css",
@@ -266,6 +278,12 @@
       "exists": true,
       "size": 3315,
       "sha256": "e0af9547eac67b065f3f41ce08377c249e22ec354645e0d5815461e605b4ce04"
+    },
+    {
+      "path": "regression/probes.json",
+      "exists": true,
+      "size": 8363,
+      "sha256": "daf6b32971df04eb73186e5cfb2e4db97cc2a4ca9dcf18687431c59c537e62e4"
     },
     {
       "path": "scripts/verify.mjs",
@@ -302,6 +320,18 @@
       "exists": true,
       "size": 1934,
       "sha256": "6b58d7cb5af51c2f9909e2f9f30be7225ca1d1f71392baa568ecf1ed7c7b5fa3"
+    },
+    {
+      "path": "scripts/probes.mjs",
+      "exists": true,
+      "size": 6147,
+      "sha256": "38b7a02535e0095f97f2398c57228f389ec0019f0c41c20c6fe7864d3006ea0d"
+    },
+    {
+      "path": "scripts/safe-reload.mjs",
+      "exists": true,
+      "size": 7222,
+      "sha256": "66d14506488d263f4eb5ba0f114831b629fe9a992eee2644f88ce32dda1ab6e4"
     },
     {
       "path": "bench/lab/suites/index.json",

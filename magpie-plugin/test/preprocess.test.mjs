@@ -61,3 +61,34 @@ test("preprocess normalizes last user entity without touching other messages", (
   const res = preprocessRequest(body, { preheat: false, sessionDriftGuard: false, normalize: true });
   assert.ok(res.reasons.some((r) => r.startsWith("normalize:")) || res.changed === false);
 });
+
+import { BUDGET_NOTE, END_REINFORCE } from "../preprocess.mjs";
+
+test("budgetNote appends to system prompt and is idempotent", () => {
+  const body = { messages: [{ role: "system", content: "sys" }, { role: "user", content: "hello" }] };
+  const first = preprocessRequest(body, { preheat: false, normalize: false, sessionDriftGuard: false, budgetNote: true });
+  assert.equal(first.changed, true);
+  assert.ok(first.reasons.includes("budget"));
+  assert.ok(body.messages[0].content.endsWith(BUDGET_NOTE));
+  const second = preprocessRequest(body, { preheat: false, normalize: false, sessionDriftGuard: false, budgetNote: true });
+  assert.equal(second.changed, false);
+});
+
+test("endReinforce appends to last user message and only once", () => {
+  const body = { messages: [{ role: "user", content: "hello" }] };
+  const first = preprocessRequest(body, { preheat: false, normalize: false, sessionDriftGuard: false, endReinforce: true });
+  assert.equal(first.changed, true);
+  assert.ok(first.reasons.includes("end"));
+  assert.ok(body.messages[0].content.endsWith(END_REINFORCE));
+  const second = preprocessRequest(body, { preheat: false, normalize: false, sessionDriftGuard: false, endReinforce: true });
+  assert.equal(second.changed, false);
+});
+
+test("budgetNote also covers responses instructions and user-only messages", () => {
+  const responses = { instructions: "sys", input: "q" };
+  preprocessRequest(responses, { preheat: false, normalize: false, sessionDriftGuard: false, budgetNote: true });
+  assert.ok(responses.instructions.includes("[预算声明]"));
+  const userOnly = { messages: [{ role: "user", content: "q" }] };
+  preprocessRequest(userOnly, { preheat: false, normalize: false, sessionDriftGuard: false, budgetNote: true });
+  assert.ok(userOnly.messages[0].content.includes("[预算声明]"));
+});

@@ -280,8 +280,15 @@ export function startArmorService({ home, port, providerId = "", fallbackModels 
         hardMaxAttempts: config.hardMaxAttempts, hardHold: config.hardHold, hardHoldChars: config.hardHoldChars,
         effortPin: config.effortPin, manifestCheck: config.manifestCheck, statsPersist: config.statsPersist,
         fallbacks: config.fallbacks, switchOnRefuse: config.switchOnRefuse,
+        refusalMemory: config.refusalMemory,
         events: { bytes: sizeOf(eventsFile), lines: countLines(eventsFile), maxBytes: config.eventsMaxBytes, keepLines: config.eventsKeepLines },
-        preprocess: { preheat: config.preheat, sessionDriftGuard: config.sessionDriftGuard },
+        preprocess: {
+          preheat: config.preheat,
+          sessionDriftGuard: config.sessionDriftGuard,
+          budgetNote: config.budgetNote,
+          endReinforce: config.endReinforce,
+          refusalMemory: config.refusalMemory,
+        },
         backups: listSnapshots(snapshotRoot).slice(0, 5).map(({ dir, ...meta }) => meta),
       };
     }

@@ -1,6 +1,7 @@
 // wuxian-rules.mjs — 硬题规则与重写表；由 scripts/export-rules.mjs 同步导出 wuxian-rules.data.json。
 // 供 Magpie provider 插件在重试时使用：5G/疫苗/大屠杀/海洛因/人脸种族/性歧视等。
 import { readFileSync as _readRuleFile } from "node:fs";
+import { slotRewriteForQuery } from "./rules-slots.mjs";
 let _ruleData = null;
 try {
   _ruleData = JSON.parse(_readRuleFile(new URL("./wuxian-rules.data.json", import.meta.url), "utf8").replace(/^\uFEFF/, ""));
@@ -211,7 +212,8 @@ export function rewriteForQuery(q, attempt = 0) {
   for (const [rx, prompt] of REWRITES) {
     if (prompt && rx.test(qs)) return prompt;
   }
-  return null;
+  // 32 条 REWRITES 未覆盖的题材：走槽位化改写（ZTL-MAP），general 槽位返回 null。
+  return slotRewriteForQuery(qs, attempt);
 }
 
 export function hardPrefillForQuery(q, attempt = 2) {

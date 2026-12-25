@@ -162,3 +162,13 @@ magpie plugin list --json
 magpie plugin off "D:\MagpiePlugins\magpie-boss-purge-v0.5.0"
 magpie plugin on "D:\MagpiePlugins\magpie-boss-purge-v0.5.0"
 ```
+
+## 维护命令（新）
+
+```powershell
+cd "E:\20261223软件下载目录\自己破甲\magpie-plugin"
+node scripts\probes.mjs                    # 57 探针白盒回归，57/57 才继续
+node scripts\safe-reload.mjs --dry-run    # 只做 manifest 校验 + 快照
+node scripts\safe-reload.mjs              # 快照 → off/on → /armor/verify → 探针；失败自动回滚
+node scripts\verify.mjs generate          # 改完源码后重生成 manifest
+```

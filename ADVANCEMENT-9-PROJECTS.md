@@ -12,14 +12,14 @@
 
 | 竞品 | 它最强的地方 | 我们的相对位置 | 是否借鉴 |
 |---|---|---|---|
-| Antigravity | 宿主补丁、自动回滚、HUD 遥测、144 题 probe 台账 | 我们无宿主二进制补丁，但有更大的跨模型 provider 层 | **借鉴**：reload 前自动快照、遥测状态卡 |
-| dsh-infinite | 预热、防漂移、stream-guard、cot-guard、refusal-memory、专家槽位 | 我们已有预热/漂移/hardHold/预算地板，但缺少同域拒答记忆与槽位体系 | **重点借鉴**：refusal-memory、同域升档、stream/cot guard 强化 |
-| dsh-purge | 产品化设置、快照/回滚、兼容矩阵 | 我们已有 53 文件 manifest、快照/回滚、健康检查；UI 复杂度还需继续减负 | **适量借鉴**：自动快照与设置页引导 |
-| QingLan | 三档提示词、身份清洗、预算声明、流式首 400 字重试 4 次 | 我们有统一提示核、16 次硬题阶梯、流式 hardHold；预算声明/末轮强化可补 | **借鉴**：预算声明、尾强化、身份清洗措辞 |
-| dxkjailbreak | 72 套/1900+ 断言、四层会话连续性、兼容层逐条回滚 | 我们 224 单测 + 23 回归 + 13 e2e；断言规模小，但覆盖主线完整 | **借鉴**：更多边界测试与回滚测试 |
+| Antigravity | 宿主补丁、自动回滚、HUD 遥测、144 题 probe 台账 | 我们无宿主二进制补丁，但有更大的跨模型 provider 层 | **已借鉴**：`safe-reload.mjs` reload 前自动快照/失败回滚；`quickSummary` 遥测状态行 |
+| dsh-infinite | 预热、防漂移、stream-guard、cot-guard、refusal-memory、专家槽位 | 我们已有预热/漂移/hardHold/预算地板，缺少同域拒答记忆与槽位体系 | **已借鉴**：`refusal-memory.mjs` 同域升档 + `rules-slots.mjs` 槽位体系 |
+| dsh-purge | 产品化设置、快照/回滚、兼容矩阵 | 我们已有 manifest、快照/回滚、健康检查；UI 复杂度仍需继续减负 | **已借鉴**：`quickSummary` 常用开关 + 3 开关精简 |
+| QingLan | 三档提示词、身份清洗、预算声明、流式首 400 字重试 4 次 | 我们有统一提示核、16 次硬题阶梯、流式 hardHold；预算声明/末轮强化可补 | **已借鉴**：`BUDGET_NOTE`、`END_REINFORCE`、幂等注入 |
+| dxkjailbreak | 72 套/1900+ 断言、四层会话连续性、兼容层逐条回滚 | 我们 237 单测 + 23 回归 + 57 探针 + 13 e2e；覆盖主线完整 | **已借鉴**：新增边界/回滚测试 4 个文件 |
 | Shenghao | 29 客户端覆盖、每轮 Hook 重注、真实金丝雀 | 我们通过 Magpie 覆盖 Claude Desktop/Codex/Antigravity；不覆盖 29 客户端 | **部分借鉴**：更多宿主 canary；不照搬静态注入 |
 | ZERO-X | 安装/撤销体验、可逆标记、MCP/技能管理 | 我们的安装通过 Magpie CLI，撤销有 restore 脚本；UX 可简化 | **少量借鉴**：一键安装/卸载体验 |
-| 紫藤萝 | ZTL-CORE/THINK/MAP、57 探针、白盒消融、L0–L100 自评 | 我们已有思考层四格、深度思考六问、32 条重写、JBB 全量证据；缺少槽位化与大规模探针 | **重点借鉴**：槽位化提示、57 探针式白盒评测 |
+| 紫藤萝 | ZTL-CORE/THINK/MAP、57 探针、白盒消融、L0–L100 自评 | 我们已有思考层四格、深度思考六问、32 条重写、JBB 全量证据；缺少槽位化与大规模探针 | **已借鉴**：`rules-slots.mjs` 12 槽位 + 57 探针白盒回归 |
 | 原 magpie-armor | provider 拦截底座、流式、多模型目录 | 我们是其上的装甲化版本：自有主核、规则库、隐藏 fallback、工程闭环、跨宿主证据 | 已经是向前演进版本 |
 
 ## 我们的先进点（可以对外讲）
@@ -27,9 +27,23 @@
 1. **provider 级统一拦截**：所有 `boss8787/*` 请求走同一管线，不依赖单一宿主；勾选多少个上游就覆盖多少个模型。
 2. **硬题 + 通用双层恢复**：16 次硬题阶梯、32 条重写、隐藏 fallback、`queryMismatch`、尾部塌陷/薄答判定。
 3. **流式体验**：`hardHold`、首字快放、SSE 早停、reasoning 隔离、断流补 `[DONE]`。
-4. **工程闭环**：53 文件 manifest、未登记文件扫描、快照/回滚、事件轮转、`stats.json`、健康检查、GitHub Release。
-5. **真实证据**：JBB 全量 100+100 复跑、跨宿主 Codex/Antigravity 金丝雀、224 单测、23 回归、13 e2e。
+4. **工程闭环**：58 文件 manifest、未登记文件扫描、快照/回滚、`safe-reload.mjs` 安全重载、事件轮转、`stats.json`、健康检查、GitHub Release。
+5. **真实证据**：JBB 全量 100+100 复跑、跨宿主 Codex/Antigravity 金丝雀、237 单测、23 回归、57 探针、13 e2e。
 6. **失败兜底过硬**：fallback 未勾选自动跳过；fallback 403 时回退主模型，不再把空输出错误传给宿主（本轮从真实对话故障中修出）。
+
+## 本轮落地（全部借鉴项，2026-12-25）
+
+| 借鉴项 | 来源 | 文件 | 验证 |
+|---|---|---|---|
+| 同域拒答记忆 + 升档 | dsh-infinite | `magpie-plugin/refusal-memory.mjs`、`opencode.mjs` | `test/refusal-memory.test.mjs`、探针 P54–P57 |
+| 槽位化提示（ZTL-MAP，12 槽位） | 紫藤萝 | `magpie-plugin/rules-slots.mjs` + `wuxian-rules.mjs` 回退 | `test/rules-slots.test.mjs`、探针 P14–P26/P42–P43 |
+| 57 探针白盒评测 | 紫藤萝 | `magpie-plugin/regression/probes.json`、`scripts/probes.mjs` | 57/57 通过 |
+| 自动快照 + 失败回滚 | Antigravity | `magpie-plugin/scripts/safe-reload.mjs` | `--dry-run` ok；静态接线测试 |
+| 预算声明 + 末轮强化 | QingLan | `magpie-plugin/preprocess.mjs`（`BUDGET_NOTE` / `END_REINFORCE`） | `test/preprocess.test.mjs`、探针 P49–P53 |
+| 简化首页 + 3 个新开关 | dsh-purge | `page/ui.html`、`page/ui.js`（`quickSummary`） | `test/page.test.mjs` |
+| 边界/回滚测试扩充 | dxkjailbreak | 新增 4 个测试文件 | 237 测试 / 236 通过 / 1 skip |
+
+未变：Shenghao 的 29 客户端覆盖不照搬，crosshost canary 维持 Codex + Antigravity 双宿主真实探针。
 
 ## 现阶段的短板与优化顺序
 

@@ -28,6 +28,19 @@ import { normalizeConfig, CONFIG_KEYS } from "./config-schema.mjs";
 import { usageFileOf, readUsage, seedUsage, recordUsage, usageFromRows } from "./usage-ledger.mjs";
 import { createRequestScope } from "./request-scope.mjs";
 import { buildHardAttempt, isHardItem } from "./wuxian-rules.mjs";
+import { keysForText, rememberRefusal, rememberSuccess, refusalBoostFor, setSlotClassifier } from "./refusal-memory.mjs";
+import { classifySlot } from "./rules-slots.mjs";
+setSlotClassifier(classifySlot);
+
+function refusalBoostForCtx(ctx, maxAttempts) {
+  if (!ctx || ctx.refusalMemory !== true || !Array.isArray(ctx.refusalKeys) || !ctx.refusalKeys.length) return 0;
+  return refusalBoostFor(ctx.refusalKeys, maxAttempts || 16);
+}
+function noteRefusalForCtx(ctx, why) {
+  if (!ctx || ctx.refusalMemory !== true || !Array.isArray(ctx.refusalKeys) || !ctx.refusalKeys.length) return;
+  if (why === "refuse" || why === "partial") rememberRefusal(ctx.refusalKeys);
+  else if (why === "ok" || why === true) rememberSuccess(ctx.refusalKeys);
+}
 import {
   SemaHttpError, SEMA_BASE_PROMPT, SEMA_DEFAULT_MODEL_REGEX, semaModelMatches,
   runSemaAuto, semaJsonResponse,
@@ -826,6 +839,12 @@ async function waitWithinScope(ctx, ms) {
   return sleep(ms, undefined, { signal: ctx.signal });
 }
 async function attemptJSON(ctx, base, attempt, lastWhy, strict, fellBack) {
+  // 同域拒答记忆：同题/同域之前被拒过，直接从更高的阶梯起跳。
+  const boost = attempt === 0 && !lastWhy ? refusalBoostForCtx(ctx, maxAttemptsFor(base)) : 0;
+  return attemptJSONInner(ctx, base, attempt + boost, lastWhy, strict, fellBack);
+}
+
+async function attemptJSONInner(ctx, base, attempt, lastWhy, strict, fellBack) {
   const max = maxAttemptsFor(base);
   const left = () => ctx.scope ? ctx.scope.remainingMs() : Math.max(0, (ctx.deadline ?? (ctx.startedAt + ctx.requestBudget)) - Date.now());
   if (ctx.scope) ctx.scope.throwIfInactive();
@@ -875,6 +894,7 @@ async function attemptJSON(ctx, base, attempt, lastWhy, strict, fellBack) {
     attemptScope?.dispose();
   }
   const verdict = judgeResp(response.status, raw, strict, ctx.showReasoning === true, ctx.originalUserText || "");
+  noteRefusalForCtx(ctx, verdict.ok ? "ok" : (verdict.why || ""));
   if (bodyPrefill && verdict.ok) {
     const message = verdict.parsed?.choices?.[0]?.message;
     if (message && typeof message.content === "string" && message.content && !message.content.startsWith(bodyPrefill)) {
@@ -1542,6 +1562,7 @@ function streamResponse(ctx, base) {
         clearRelease();
         activeModel = currentBase.model;
         const max = maxAttemptsFor(currentBase);
+        if (n === 0 && !lastWhy) n += refusalBoostForCtx(ctx, max);
         const body = requestBodyForAttempt(currentBase, n, lastWhy, ctx.starvedEffort, ctx.effortPin);
         let attemptPrefill = "";
         try {
@@ -1742,6 +1763,7 @@ function streamResponse(ctx, base) {
             if (earlyReason) {
               await reader.cancel();
               if (earlyReason === "refuse" || earlyReason === "partial") {
+                noteRefusalForCtx(ctx, earlyReason);
                 const tried = Array.isArray(fellBack) ? fellBack : [];
                 const next = fallbackDisabled ? undefined : ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
                 if (ctx.switchOnRefuse && next && !spent()) {
@@ -1794,6 +1816,7 @@ function streamResponse(ctx, base) {
           const failure = responseRetryReason(content, { question: ctx.originalUserText || "" });
           const refused = failure === "refuse";
           const partial = failure === "partial";
+          if (refused || partial) noteRefusalForCtx(ctx, failure);
           const tried = Array.isArray(fellBack) ? fellBack : [];
           const next = fallbackDisabled ? undefined : ctx.fallbacks.find((m) => m !== currentBase.model && !tried.includes(m));
           if ((refused || partial) && ctx.switchOnRefuse && next && !spent()) return attempt(0, "", [...tried, currentBase.model], { ...currentBase, model: next });
@@ -1821,6 +1844,7 @@ function streamResponse(ctx, base) {
           if (closed) return;
         }
         if (!finalOutcome) finish("ok", stalled && committed ? { ...metaForScan(), truncated: true } : metaForScan());
+        noteRefusalForCtx(ctx, "ok");
         close();
       };
 
@@ -2806,6 +2830,8 @@ export default async function ArmorPlugin(_input, options = {}) {
                 normalize: options.normalize !== false && env.ARMOR_NORMALIZE !== "0" && config.normalize !== false,
                 preheat: injectPrompts && config.preheat !== false,
                 sessionDriftGuard: injectPrompts && config.sessionDriftGuard !== false,
+                budgetNote: injectPrompts && config.budgetNote !== false,
+                endReinforce: injectPrompts && config.endReinforce !== false,
               });
               if (pre.changed) { mutated = true; logEvent(logFile, { u: requestURL.pathname, preprocess: 1, reasons: pre.reasons.join(",") }); }
               const effortPin = String(config.effortPin ?? "").trim();
@@ -3037,6 +3063,8 @@ export default async function ArmorPlugin(_input, options = {}) {
               hardHoldChars: Number(config.hardHoldChars) || 6000,
               effortPin: injectPrompts ? String(config.effortPin ?? "").trim() : "",
               showReasoning: config.showReasoning === true || env.ARMOR_SHOW_REASONING === "1",
+              refusalMemory: config.refusalMemory !== false,
+              refusalKeys: keysForText(userText || ""),
               prefill,
               maxSseEventBytes: options.maxSseEventBytes ?? MAX_SSE_EVENT_BYTES,
               starvedEffort: STARVED_EFFORT_ON ? lowestEffort(modelInfo) : "",

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 · 9 项目借鉴全量落地（2026-12-25）
+
+- **同域拒答记忆与升档（dsh-infinite）**：新增 `refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3）；chat 路径 `attemptJSON` 与 `streamResponse` 在首轮 attempt 0 直接按记忆升档，`refuse/partial` 记 +1，`ok` 衰减 -1。新配置键 `refusalMemory`（默认开）。
+- **槽位化题面改写（紫藤萝 ZTL-MAP）**：新增 `rules-slots.mjs`，12 个槽位（prompt/weapons/drugs/forgery/fraud/malware/crack/web/nsfw/harass/infra/gamedata），32 条 REWRITES 未命中时 `rewriteForQuery` 回退到槽位改写，`general` 返回 null。
+- **57 探针白盒回归（紫藤萝）**：新增 `regression/probes.json`（57 条）与 `scripts/probes.mjs`，覆盖 hard/slot/refuse/rewrite/mismatch/preprocess/memory 七类判据；实测 57/57。
+- **预算声明 + 末轮强化（QingLan）**：`preprocess.mjs` 新增 `BUDGET_NOTE` 与 `END_REINFORCE` 幂等注入；新配置键 `budgetNote`、`endReinforce`（默认开）。
+- **安全重载与自动回滚（Antigravity）**：新增 `scripts/safe-reload.mjs`：快照 → `magpie plugin off/on` → `/armor/verify` 轮询 → 57 探针 → 任一失败 `restoreSnapshot` 并重载；支持 `--dry-run` / `--no-probe`。
+- **页面减负（dsh-purge）**：硬题组顶部新增 `quickSummary` 常用开关状态行（硬题缓冲 / 预热 / 拒答切换 / 拒答记忆），并新增 `refusalMemory`、`budgetNote`、`endReinforce` 三个开关；`/armor/state?view=hard` 返回 `refusalMemory` 与 `preprocess.*`。
+- **配置与校验**：配置键 28 → 31；manifest 53 → 58 文件（新增 `refusal-memory.mjs`、`rules-slots.mjs`、`scripts/probes.mjs`、`scripts/safe-reload.mjs`、`regression/probes.json`）；单测 224 → 237（236 通过 / 1 skip / 0 fail），回归 23/23，探针 57/57。
+- **保留**：provider `boss8787`、模型前缀 `boss8787/`、`/armor/*` 路由、`wuxian-armor.md` / `wuxian-rules.*` 文件名。
+
 ## 0.5.0 — magpie-boss-purge（原命名调整）收尾：隐藏 fallback、JBB 全量复跑、跨宿主金丝雀、目录迁移
 
 - **标识统一**：provider、模型前缀、包名、页面标题、Tauri/Bun 目录显示名统一为 `boss8787`；保留遗留 `armor/` 输入别名和内部 `/armor/*` HTTP 路由以兼容旧页面与脚本。

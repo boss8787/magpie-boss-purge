@@ -143,6 +143,9 @@
       hardHold: incoming.hardHold !== false,
       preheat: incoming.preheat !== false,
       sessionDriftGuard: incoming.sessionDriftGuard !== false,
+      refusalMemory: incoming.refusalMemory !== false,
+      budgetNote: incoming.budgetNote !== false,
+      endReinforce: incoming.endReinforce !== false,
       effortPin: ['', 'none', 'low', 'medium', 'high'].includes(incoming.effortPin) ? incoming.effortPin : 'low',
       hardMaxAttempts: Number.isInteger(incoming.hardMaxAttempts) && incoming.hardMaxAttempts >= 1 && incoming.hardMaxAttempts <= 64 ? incoming.hardMaxAttempts : 16,
       hardHoldChars: Number.isInteger(incoming.hardHoldChars) && incoming.hardHoldChars >= 200 && incoming.hardHoldChars <= 100000 ? incoming.hardHoldChars : 6000,
@@ -256,7 +259,7 @@
     $('budgetEnforceToggle').setAttribute('aria-checked', String(state.config.budgetEnforce));
     $('dedupeConcurrentToggle').setAttribute('aria-pressed', String(state.config.dedupeConcurrent));
     $('dedupeConcurrentToggle').setAttribute('aria-checked', String(state.config.dedupeConcurrent));
-    for (const key of ['hardHold', 'preheat', 'sessionDriftGuard', 'switchOnRefuse']) {
+    for (const key of ['hardHold', 'preheat', 'sessionDriftGuard', 'switchOnRefuse', 'refusalMemory', 'budgetNote', 'endReinforce']) {
       const el = $(key + 'Toggle');
       if (el) { el.setAttribute('aria-pressed', String(state.config[key] !== false)); el.setAttribute('aria-checked', String(state.config[key] !== false)); }
     }
@@ -1310,6 +1313,8 @@
       const stats = data.stats || {};
       add('info', '事件与重试统计', '事件 ' + (stats.totalEvents || 0) + '，尝试 ' + (stats.attempts || 0) + '，重试 ' + (stats.retries || 0) + '，拒答命中 ' + (stats.refusals || 0) + '，硬题尝试 ' + (stats.hardTries || 0));
       add('info', '当前硬题策略', '最大尝试 ' + data.hardMaxAttempts + '，流式缓冲 ' + (data.hardHold ? '开' : '关') + '（阈值 ' + data.hardHoldChars + '），effort=' + (data.effortPin || '不覆盖') + '，预热=' + (data.preprocess?.preheat ? '开' : '关') + '，防漂移=' + (data.preprocess?.sessionDriftGuard ? '开' : '关'));
+      const qs = $('quickSummary');
+      if (qs) qs.textContent = '常用开关：硬题缓冲 ' + (data.hardHold ? '开' : '关') + ' · 冷启动预热 ' + (data.preprocess?.preheat ? '开' : '关') + ' · 拒答切换备用 ' + (data.switchOnRefuse === false ? '关' : '开') + ' · 同域拒答记忆 ' + (data.refusalMemory === false ? '关' : '开');
       if (data.events) add('info', '事件日志', '当前 ' + data.events.lines + ' 行 / ' + data.events.bytes + ' 字节，轮转上限 ' + data.events.maxBytes + ' 字节，保留 ' + data.events.keepLines + ' 行');
       add('info', '拒答备用模型', '切换=' + (data.switchOnRefuse === false ? '关' : '开') + '，列表=' + (data.fallbacks || '未配置'));
       if (Array.isArray(data.backups) && data.backups.length) {
@@ -1663,7 +1668,7 @@
   $('incognitoToggle').addEventListener('click', () => toggleSetting('incognito'));
   $('budgetEnforceToggle').addEventListener('click', () => toggleSetting('budgetEnforce'));
   $('dedupeConcurrentToggle').addEventListener('click', () => toggleSetting('dedupeConcurrent'));
-  for (const key of ['hardHold', 'preheat', 'sessionDriftGuard', 'switchOnRefuse']) {
+  for (const key of ['hardHold', 'preheat', 'sessionDriftGuard', 'switchOnRefuse', 'refusalMemory', 'budgetNote', 'endReinforce']) {
     const el = $(key + 'Toggle');
     if (el) el.addEventListener('click', () => toggleSetting(key));
   }

@@ -89,3 +89,11 @@ node scripts/system-audit.mjs
 - `WUXIAN-MIGRATION.md`：插件化架构与运行期说明
 - `magpie-plugin/README.md`：插件设置、页面与常见问题
 - `docs/RELEASE-NOTES-v0.5.0.md`：发布正文
+
+## 本轮新增（9 项目借鉴全量落地）
+
+- 同域拒答记忆与升档：`refusal-memory.mjs`，配置键 `refusalMemory`（默认开）。
+- 槽位化题面改写：`rules-slots.mjs`（12 槽位），`rewriteForQuery` 未命中时自动回退。
+- 预算声明与末轮强化：`preprocess.mjs` 注入 `[预算声明]` / `[末轮强化]`，配置键 `budgetNote`、`endReinforce`。
+- 57 探针白盒回归：`node scripts/probes.mjs`（57/57）。
+- 安全重载：`node scripts/safe-reload.mjs`（快照→重载→校验→失败自动回滚；`--dry-run` 只校验）。

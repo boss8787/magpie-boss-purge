@@ -41,6 +41,19 @@
 
 结论：**我们的优势在“跨模型 provider 级拦截 + 工程与证据闭环”，不是“纯提示词规模最大”**。对普通 Magpie 用户已足够先进好用；要全面压过 9 个项目，下一步优先补 refusal-memory、槽位化提示词、自动回滚与更多宿主 canary。
 
+### 9 项目借鉴：本轮全部落地（2026-12-25）
+
+| 借鉴项 | 来源 | 落地位置 | 验证 |
+|---|---|---|---|
+| 同域拒答记忆 + 升档 | dsh-infinite | `refusal-memory.mjs`；`opencode.mjs` 的 `refusalBoostForCtx` / `noteRefusalForCtx` | `test/refusal-memory.test.mjs`，探针 P54–P57 |
+| stream-guard / cot-guard | dsh-infinite | 原有 hardHold + 空答/思考泄漏判定；拒答记忆让同题直接高阶梯起跳 | transport 测试 + 探针 |
+| 槽位化提示（ZTL-MAP） | 紫藤萝 | `rules-slots.mjs` 12 个槽位；`rewriteForQuery` 未命中 32 条重写时回退槽位改写 | `test/rules-slots.test.mjs`，探针 P14–P26、P42–P43 |
+| 57 探针白盒评测 | 紫藤萝 | `regression/probes.json` + `scripts/probes.mjs` | 57/57 通过，`test/probes.test.mjs` |
+| 自动快照 + 失败回滚 + 遥测 | Antigravity | `scripts/safe-reload.mjs`（快照→off/on→/armor/verify→探针→失败 restoreSnapshot 并重载）；页面 `quickSummary` | `--dry-run` 实测 ok；静态接线测试 |
+| 预算声明 + 末轮强化 | QingLan | `preprocess.mjs` 的 `BUDGET_NOTE` / `END_REINFORCE`，幂等注入；配置键 `budgetNote` / `endReinforce` | `test/preprocess.test.mjs`，探针 P49–P53 |
+| 简化首页 | dsh-purge | 硬题组顶部 `quickSummary` 常用开关状态行 + 3 个新开关 | `page/ui.html`、`page/ui.js` |
+| 更多边界/回滚测试 | dxk / Shenghao | 新增 4 个测试文件；既有快照/回滚 + crosshost canary 保留 | 237 测试 / 236 通过 / 1 skip；23 回归；57 探针 |
+
 ## 2. magpie-boss-purge 自有体系（8 层）
 
 | 层 | 名称 | 目录/文件 | 职责 |
@@ -48,11 +61,11 @@
 | L0 | 产品与版本 | `package.json`、`manifest.json`、`README.md` | 包名 `magpie-boss-purge`、版本 `0.5.0`、provider id `boss8787`、模型前缀 `boss8787/` |
 | L1 | 宿主接入 | `magpie-plugin/index.mjs`、`opencode.mjs`、`page/` | Magpie provider 注册、`auth.loader.fetch` 拦截、3438 设置/状态页 |
 | L2 | 提示核心 | `magpie-plugin/wuxian-armor.md` | `magpie-boss-purge Prompt Core v0.5.0`，锚点、身份、交付口径、思考层护栏 |
-| L3 | 规则数据 | `magpie-plugin/wuxian-rules.mjs` + `.data.json` | 硬题识别、32 条重写、`GUARD/RETRY/FORCE`、`queryMismatch` |
-| L4 | 请求预处理 | `preprocess.mjs`、`normalize.mjs` | 输入归一化、冷启动预热、会话防漂移、历史尾部拒答清理 |
-| L5 | 判定与恢复 | `retry-policy.mjs`、`opencode.mjs` | 拒答/空答/思考泄漏/薄答/尾部塌陷判定，16 次硬题阶梯，流式 `hardHold`，隐藏 fallback 与失败回退 |
-| L6 | 配置与观测 | `config-schema.mjs`、`service.mjs`、`usage-ledger.mjs` | 28 键配置、事件轮转、`stats.json`、时间线、健康检查、快照/回滚 |
-| L7 | 质量与发布 | `test/`、`regression/`、`scripts/`、`docs/evidence/` | 224 单测、23 回归、13 实机 e2e、跨宿主金丝雀、JBB 全量、GitHub Release |
+| L3 | 规则数据 | `magpie-plugin/wuxian-rules.mjs` + `.data.json`、`rules-slots.mjs` | 硬题识别、32 条重写 + 12 槽位回退改写、`GUARD/RETRY/FORCE`、`queryMismatch` |
+| L4 | 请求预处理 | `preprocess.mjs`、`normalize.mjs` | 输入归一化、冷启动预热、会话防漂移、预算声明、末轮强化、历史尾部拒答清理 |
+| L5 | 判定与恢复 | `retry-policy.mjs`、`opencode.mjs`、`refusal-memory.mjs` | 拒答/空答/思考泄漏/薄答/尾部塌陷判定，16 次硬题阶梯，同域拒答记忆升档，流式 `hardHold`，隐藏 fallback 与失败回退 |
+| L6 | 配置与观测 | `config-schema.mjs`、`service.mjs`、`usage-ledger.mjs` | 31 键配置、事件轮转、`stats.json`、时间线、健康检查、快照/回滚 |
+| L7 | 质量与发布 | `test/`、`regression/`、`scripts/`、`docs/evidence/` | 237 单测、23 回归、57 探针、13 实机 e2e、跨宿主金丝雀、JBB 全量、`safe-reload.mjs` 自动回滚、GitHub Release |
 
 ## 3. 自有身份与命名规范
 
@@ -86,4 +99,6 @@ Git tag         v0.5.0
 - `docs/evidence/jbb-v042-retest-failed-summary.json`
 - `docs/evidence/crosshost-canary.json`
 - `USER-GUIDE.md`：给其他人的下载/安装/使用说明
+- `regression/probes.json`：57 探针白盒回归集（`node scripts/probes.mjs`）
+- `scripts/safe-reload.mjs`：快照→重载→校验→失败回滚（`node scripts/safe-reload.mjs --dry-run` 只校验）
 - 运行审计：`node scripts/system-audit.mjs`

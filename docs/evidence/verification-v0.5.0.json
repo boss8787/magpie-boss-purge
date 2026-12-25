@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-25T04:03:00Z",
+  "at": "2026-12-25T06:30:00Z",
   "version": "0.5.0",
   "unit_tests": {
-    "tests": 222,
-    "pass": 221,
+    "tests": 237,
+    "pass": 236,
     "skip": 1,
     "fail": 0
   },
@@ -12,11 +12,25 @@
     "total": 23,
     "failed": 0
   },
+  "probes": {
+    "ok": true,
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "file": "magpie-plugin/regression/probes.json"
+  },
+  "safe_reload_dry_run": {
+    "ok": true,
+    "manifest_files": 58,
+    "snapshot_files": 87,
+    "version": "0.5.0"
+  },
   "e2e_live": {
     "ok": true,
     "total": 13,
     "failed": 0,
-    "file": "state/e2e-v050.json"
+    "file": "state/e2e-v050.json",
+    "note": "上一轮 e2e 记录；本轮新增改动由单测 / 探针 / 安全重载实测覆盖"
   },
   "canary_local": {
     "ok": true,
@@ -29,7 +43,7 @@
   },
   "manifest": {
     "ok": true,
-    "files": 53,
+    "files": 58,
     "bad": 0,
     "unregistered": 0,
     "warnings": 0,
@@ -64,10 +78,18 @@
       "docs/evidence/jbb-v042-retest-failed-summary.json"
     ]
   },
+  "borrowed_9_projects": {
+    "refusal_memory": ["magpie-plugin/refusal-memory.mjs", "test/refusal-memory.test.mjs"],
+    "slot_rewrites": ["magpie-plugin/rules-slots.mjs", "test/rules-slots.test.mjs"],
+    "probes57": ["magpie-plugin/regression/probes.json", "magpie-plugin/scripts/probes.mjs", "test/probes.test.mjs"],
+    "budget_end": ["magpie-plugin/preprocess.mjs", "test/preprocess.test.mjs"],
+    "safe_reload": ["magpie-plugin/scripts/safe-reload.mjs"],
+    "config_keys_added": ["refusalMemory", "budgetNote", "endReinforce"]
+  },
   "release": {
     "folder": "dist/magpie-boss-purge-v0.5.0",
     "zip": "dist/magpie-boss-purge-v0.5.0.zip",
-    "zip_sha256": "f0d1026f51c2d7628ec9acb125fc28c6f75795826bc21d29050a538b5bb9b126",
+    "zip_sha256": "becb2f911f98fae62208631f82cc61fac8e9ab80097d90a93f6aeb540445dcf7",
     "git_tag": "v0.5.0"
   }
 }

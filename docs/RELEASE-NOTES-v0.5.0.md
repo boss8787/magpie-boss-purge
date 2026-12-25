@@ -1,5 +1,15 @@
 # GitHub Release 正文草稿 — magpie-boss-purge v0.5.0
 
+## 本轮：9 项目借鉴全量落地
+
+- **同域拒答记忆 + 升档（dsh-infinite）**：`refusal-memory.mjs`（ask + dom 两级键，TTL 30 分钟，500 条上限，升档上限 3），配置键 `refusalMemory`。
+- **槽位化题面改写（紫藤萝 ZTL-MAP）**：`rules-slots.mjs` 12 槽位，`rewriteForQuery` 未命中 32 条重写时自动回退。
+- **57 探针白盒回归（紫藤萝）**：`regression/probes.json` + `scripts/probes.mjs`，57/57 通过。
+- **预算声明 + 末轮强化（QingLan）**：`BUDGET_NOTE` / `END_REINFORCE` 幂等注入，配置键 `budgetNote` / `endReinforce`。
+- **安全重载 + 自动回滚（Antigravity）**：`scripts/safe-reload.mjs`（快照 → off/on → `/armor/verify` → 57 探针 → 任一失败 `restoreSnapshot` 并重载）。
+- **页面减负（dsh-purge）**：`quickSummary` 常用开关行 + 3 个新开关。
+- **验证**：237 单测（236 通过 / 1 skip / 0 fail）、23 回归、57/57 探针、58 文件 manifest、safe-reload `--dry-run` ok。配置键 28 → 31。
+
 ## 变更
 
 - provider / 模型前缀 / 包名 / 页面显示名统一为 `magpie-boss-purge`（provider 兼容标识 `boss8787`），保留遗留 `armor/` 输入别名与 `/armor/*` 页面路由兼容。
@@ -10,7 +20,7 @@
 
 ## 附件
 
-- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `f0d1026f51c2d7628ec9acb125fc28c6f75795826bc21d29050a538b5bb9b126`）
+- `dist/magpie-boss-purge-v0.5.0.zip`（SHA-256: `becb2f911f98fae62208631f82cc61fac8e9ab80097d90a93f6aeb540445dcf7`）
 - `dist/RELEASE-v0.5.0.md`
 
 ## 安装
